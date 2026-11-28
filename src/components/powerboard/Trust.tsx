@@ -1,0 +1,95 @@
+import { ShieldCheck, Wrench, Cpu, Headphones, Quote } from "lucide-react";
+import entry2 from "@/assets/entryway-02.webp.asset.json";
+import { Container, Figure, STAGED, Wordmark } from "./shared";
+import { Faq } from "./Faq";
+
+const BARS = [
+  { label: "설치 전", value: 14.8 },
+  { label: "설치 후", value: 13.8 },
+];
+const MAX = 16;
+
+export function Trust() {
+  return (
+    <section id="trust" className="bg-cream py-16 md:py-24">
+      <Container>
+        <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
+          보이는 에너지, 달라지는 일상.
+        </h2>
+
+        {/* 01 후기 — ir-testimonial-excerpt.png / validation-nine-homes.png 제공 시 이 카드 옆에 삽입 */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <article className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+            <p className="text-sm font-bold text-orange-deep">01 · 실제 고객 후기 및 행동 변화</p>
+            <Quote className="mt-4 size-8 text-orange" aria-hidden />
+            <blockquote className="mt-2 text-xl font-extrabold leading-snug text-navy md:text-2xl">
+              “화면이 노란색으로 바뀌면 아이가 먼저 콘센트를 뽑아요.”
+            </blockquote>
+            <p className="mt-4 text-ink">아이가 있는 실증 9가정에서 확인한 자발적인 절약 행동.</p>
+            <p className="mt-1 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
+            <p className="mt-4 text-xs text-muted-foreground">출처: 에너인프라 IR자료(2026.10), 실증 참여 가정 보호자 반응</p>
+          </article>
+
+          <article className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+            <p className="text-sm font-bold text-orange-deep">02 · 에너지 절감 데이터</p>
+            <h3 className="mt-3 text-xl font-extrabold leading-snug text-navy md:text-2xl">
+              첫 실측 3가구, 설치 전후 일평균 전력사용량 <span className="text-orange-deep">7.1% 감소</span>.
+            </h3>
+            <p className="mt-2 text-ink">하루 평균 14.8kWh에서 13.8kWh로.</p>
+            <div className="mt-6 flex h-48 items-end gap-8 border-b border-l border-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh">
+              {BARS.map((b, i) => (
+                <div key={b.label} className="flex h-full flex-1 flex-col justify-end text-center">
+                  <span className="mb-1 text-sm font-bold text-navy">{b.value}kWh</span>
+                  <div className={`rounded-t-lg ${i === 0 ? "bg-beige" : "bg-orange"}`} style={{ height: `${(b.value / MAX) * 100}%` }} />
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 flex gap-8 pl-4 text-center text-sm text-ink">
+              {BARS.map((b) => <span key={b.label} className="flex-1">{b.label}</span>)}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+              3가구 예비 실측 · 설치 전 8/19~31, 설치 후 9/1~14 · 한전 계량기 측정 · 날씨 보정 전(기온 하강 포함). 제품 단독의 인과 효과나 모든 가정의 동일한 절감을 보장하지 않습니다.
+              <br />출처: 에너인프라 POWERBOARD 데모데이 IR v94, 9쪽
+            </p>
+          </article>
+        </div>
+
+        <div className="mt-12">
+          <p className="text-sm font-bold text-orange-deep">03 · 안전성 · 사후관리</p>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">설치부터 사용까지, 안전을 고려한 에너지 관리.</h3>
+          {/* 설치 개념도·CT 원리 도해·시제품 사진 제공 시 이 카드 아래 삽입. 인증서는 취득 확인 후에만 표시 */}
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {([
+              [ShieldCheck, "안전한 에너지 관리를 위해 제품을 검증하고 있습니다."],
+              [Cpu, "인증 및 특허 정보는 취득 확인 후 안내합니다."],
+              [Wrench, "제품 설치 및 사후관리 관련 사항은 도입 상담 시 확인해 주세요."],
+              [Headphones, "품질보증 및 A/S 관련 사항은 도입 상담 시 확인해 주세요."],
+            ] as const).map(([Icon, t]) => (
+              <li key={t} className="flex items-start gap-4 rounded-2xl bg-background p-5">
+                <Icon className="mt-1 size-6 shrink-0 text-navy" aria-hidden />
+                <p className="min-w-0 text-ink">{t}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" caption={STAGED} className="text-ink" />
+          <div>
+            <p className="text-sm font-bold text-orange-deep">04 · BRAND STORY</p>
+            <Wordmark className="mt-3 block text-2xl text-navy" />
+            <h3 className="mt-3 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">에너지를 데이터로, 관리를 성과로.</h3>
+            <ul className="mt-4 space-y-2 text-ink md:text-lg">
+              <li>에너지 복지에서 탄소중립까지, 주식회사 에너인프라.</li>
+              <li>우리집의 작은 절약이 모두의 따뜻한 미래로.</li>
+              <li>가정에서 학교까지, 함께 만들어가는 탄소중립.</li>
+              <li>사람을 생각하는 기술, 미래를 생각하는 에너지.</li>
+            </ul>
+          </div>
+        </div>
+
+        <Faq />
+      </Container>
+    </section>
+  );
+}

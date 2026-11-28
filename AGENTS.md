@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## POWERBOARD detail page
+- Sections live in src/components/powerboard/ as one component each (Hero, Empathy, Solution, Differentiation, Trust, Purchase); why: spec requires independent sections.
+- Images are Lovable Assets pointers in src/assets/; missing spec images are replaced by text/icon cards with a code comment marking the insert spot; why: no broken or fake images.

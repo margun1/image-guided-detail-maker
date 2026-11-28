@@ -62,6 +62,13 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-navy: var(--navy);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-beige: var(--beige);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --font-sans: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -73,7 +80,13 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
+  --navy: oklch(0.31 0.088 262);
+  --orange: oklch(0.77 0.16 70);
+  --orange-deep: oklch(0.55 0.13 62);
+  --beige: oklch(0.88 0.03 70);
+  --cream: oklch(0.96 0.01 70);
+  --ink: oklch(0.35 0.05 255);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -149,7 +162,10 @@
     border-color: var(--color-border);
   }
 
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
