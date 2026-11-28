@@ -33,3 +33,7 @@ use the editor.
 - Sections live in src/components/powerboard/ as one component each (Header, Hero, Empathy, Solution, Differentiation, Trust, Purchase, Faq); why: spec requires independent sections.
 - Keep the original full-width section layout with shared Container/Figure helpers; preserve separately requested image replacements and uncropped customer photos when restoring presentation changes.
 - Images are Lovable Assets pointers in src/assets/; missing spec images are replaced by text/icon cards with a code comment marking the insert spot; why: no broken or fake images.
+
+## Sitemap
+- Derive static sitemap URLs from the router with required staticData.sitemap decisions; why: public route changes stay synchronized without manual URL lists.
+- Serve the sitemap from the sitemap[.]xml server route using the published origin and omit lastmod without page-specific timestamps; why: Google receives accurate public URLs and modification data.
