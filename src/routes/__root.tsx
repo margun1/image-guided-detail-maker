@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "j59z8QrdFpFdDy1f0JSkrbsFQ5mvPlmeShmjoSsW-48" },
+      { name: "naver-site-verification", content: "ecb484e47c559376a10097bf5adb7b5c9d9fafd7" },
       { title: "POWERBOARD | 에너인프라" },
       { name: "description", content: "분전반 커버 일체형 에너지 모니터링 POWERBOARD" },
       
