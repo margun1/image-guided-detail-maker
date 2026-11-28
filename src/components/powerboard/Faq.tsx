@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+
 const FAQ = [
   ["기존 분전반에도 설치할 수 있나요?", "기존 분전반 커버를 교체하는 방식의 제품입니다. 분전반 규격과 설치 환경에 따라 호환 여부를 사전에 확인해야 합니다."],
   ["설치할 때 별도의 전기공사가 필요한가요?", "분전반 커버 교체와 내부 CT 센서 설치는 구분됩니다. 내부 센서는 등록 전기공사업체 등 전문업체의 설치 조건을 확인해야 합니다. 직접 전기설비를 분해하거나 전선을 만지지 마세요."],
@@ -14,21 +17,56 @@ const FAQ = [
 ] as const;
 
 export function Faq() {
+  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
+  const allOpen = open.size === FAQ.length;
+  const toggle = (i: number) =>
+    setOpen((prev) => {
+      const n = new Set(prev);
+      if (n.has(i)) n.delete(i);
+      else n.add(i);
+      return n;
+    });
+
   return (
-    <section id="faq" className="bg-tone-d pb-[72px] md:pb-[140px]">
-      <div className="px-6 md:px-14">
-        <hr className="border-0 border-t border-line" />
-        <h2 className="pt-[72px] text-[24px] font-bold leading-[1.35] text-ink-3 md:pt-[140px] md:text-[36px]">자주 묻는 질문</h2>
-        <hr className="mt-4 border-0 border-t border-[#cbcbcb] md:mt-10" />
-        <dl className="mt-10 space-y-10 md:mt-[90px] md:space-y-[90px]">
-          {FAQ.map(([q, a]) => (
-            <div key={q}>
-              <dt className="text-[18px] font-semibold leading-[1.45] text-ink-3 md:text-[29px]">Q. {q}</dt>
-              <dd className="mt-[10px] text-base leading-[1.7] text-ink-4 md:mt-[22px] md:text-[22px]">A. {a}</dd>
-            </div>
-          ))}
-        </dl>
+    <div className="mt-16">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-orange-deep">05 · FAQ</p>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">자주 묻는 질문</h3>
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(allOpen ? new Set() : new Set(FAQ.map((_, i) => i)))}
+          className="min-h-11 shrink-0 rounded-full border border-navy px-4 text-sm font-semibold text-navy hover:bg-navy hover:text-background"
+        >
+          {allOpen ? "전체 닫기" : "전체 펼치기"}
+        </button>
       </div>
-    </section>
+      <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl bg-background">
+        {FAQ.map(([q, a], i) => {
+          const isOpen = open.has(i);
+          return (
+            <li key={q}>
+              <h4>
+                <button
+                  type="button"
+                  id={`faq-q-${i}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-a-${i}`}
+                  onClick={() => toggle(i)}
+                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy hover:bg-cream md:px-6"
+                >
+                  <span className="min-w-0">Q. {q}</span>
+                  <ChevronDown className={`size-5 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+              </h4>
+              <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={!isOpen} className="px-5 pb-5 text-ink md:px-6">
+                {a}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
