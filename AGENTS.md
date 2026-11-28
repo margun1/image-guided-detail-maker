@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## POWERBOARD detail page
-- Sections live in src/components/powerboard/ as one component each (Hero, Empathy, Solution, Differentiation, Trust, Purchase); why: spec requires independent sections.
+- Sections live in src/components/powerboard/ as one component each (Hero, Empathy, Solution, Differentiation, Trust, Purchase, Faq, Brand, StickyBar); why: spec requires independent sections.
+- Layout follows the uploaded magazine layout spec: 860px band, pb-* color tokens in styles.css, photos at original ratio (never object-cover), FAQ always expanded; why: user-provided layout rules.
 - Images are Lovable Assets pointers in src/assets/; missing spec images are replaced by text/icon cards with a code comment marking the insert spot; why: no broken or fake images.

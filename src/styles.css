@@ -68,7 +68,22 @@
   --color-beige: var(--beige);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
-  --font-sans: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+  --font-serif: "Noto Serif KR", serif;
+  --font-garamond: "EB Garamond", serif;
+  --color-acc: var(--pb-accent);
+  --color-acc-deep: var(--pb-accent-deep);
+  --color-acc-soft: var(--pb-accent-soft);
+  --color-line: var(--pb-line);
+  --color-tone-a: var(--pb-tone-a);
+  --color-tone-b: var(--pb-tone-b);
+  --color-tone-c: var(--pb-tone-c);
+  --color-tone-d: var(--pb-tone-d);
+  --color-ink-1: var(--pb-ink-1);
+  --color-ink-2: var(--pb-ink-2);
+  --color-ink-3: var(--pb-ink-3);
+  --color-ink-4: var(--pb-ink-4);
+  --color-outside: var(--pb-outside);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -81,6 +96,20 @@
 
 :root {
   --radius: 0.75rem;
+  /* Layout tokens: accent from the product screen's navy (H=219); product body is white. */
+  --pb-accent: hsl(219 40% 38%);
+  --pb-accent-deep: hsl(219 40% 30%);
+  --pb-accent-soft: hsl(219 20% 70%);
+  --pb-line: hsl(219 22% 80%);
+  --pb-tone-a: hsl(219 23% 94%);
+  --pb-tone-b: hsl(219 37% 93%);
+  --pb-tone-c: hsl(219 38% 89%);
+  --pb-tone-d: #ffffff;
+  --pb-ink-1: #1a1a1a;
+  --pb-ink-2: #4c4c4c;
+  --pb-ink-3: #5e5e5e;
+  --pb-ink-4: #666666;
+  --pb-outside: #eceae6;
   --navy: oklch(0.31 0.088 262);
   --orange: oklch(0.77 0.16 70);
   --orange-deep: oklch(0.55 0.13 62);
@@ -165,8 +194,11 @@
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     font-family: var(--font-sans);
-    line-height: 1.65;
+    line-height: 1.7;
+    word-break: keep-all;
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
 }
+
+h1, h2, h3 { text-wrap: balance; }
