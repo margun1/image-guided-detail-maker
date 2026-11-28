@@ -68,9 +68,10 @@
   --color-beige: var(--beige);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
-  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
-  --font-serif: "Noto Serif KR", serif;
-  --font-garamond: "EB Garamond", serif;
+  /* Every family resolves to Malgun Gothic; sizes are unchanged. */
+  --font-sans: "Malgun Gothic", "맑은 고딕", "MalgunGothic", sans-serif;
+  --font-serif: "Malgun Gothic", "맑은 고딕", "MalgunGothic", sans-serif;
+  --font-garamond: "Malgun Gothic", "맑은 고딕", "MalgunGothic", sans-serif;
   --color-acc: var(--pb-accent);
   --color-acc-deep: var(--pb-accent-deep);
   --color-acc-soft: var(--pb-accent-soft);
