@@ -59,11 +59,21 @@ export function Differentiation() {
           <p className="mt-2 text-sm text-background/70">실증 9가정의 보호자 반응</p>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
-              <Figure src={child.url} alt="콘센트에 손을 뻗어 플러그를 뽑으려는 아이" caption={STAGED} />
+              <Figure
+                src={child.url}
+                alt="콘센트에 손을 뻗어 플러그를 뽑으려는 아이"
+                caption={STAGED}
+                imgClassName="aspect-square"
+              />
               <p className="mt-4 text-lg font-bold">아이부터 어르신까지, 함께 실천하는 에너지 절약.</p>
             </div>
             <div>
-              <Figure src={school.url} alt="교실에서 선생님과 아이들이 에너지 절약을 배우는 모습" caption="학교용 활용 시안 · 화면 수치는 예시입니다." />
+              <Figure
+                src={school.url}
+                alt="교실에서 선생님과 아이들이 에너지 절약을 배우는 모습"
+                caption="학교용 활용 시안 · 화면 수치는 예시입니다."
+                imgClassName="aspect-square"
+              />
               <p className="mt-4 text-lg font-bold">가정에서 학교까지, 절약이 일상이 되는 변화.</p>
               <p className="mt-2 text-background/80">학교에서도 선생님과 아이들이 함께 실천하는 탄소중립 에너지 절약을 지향합니다.</p>
             </div>

@@ -20,7 +20,7 @@ export function Hero() {
             height={1633}
             loading="eager"
             fetchPriority="high"
-            className="h-auto w-full object-contain"
+            className="h-auto w-full rounded-2xl object-contain"
           />
           <figcaption className="mt-2 text-xs text-muted-foreground">화면 수치는 예시입니다.</figcaption>
         </figure>

@@ -89,7 +89,7 @@ export function Purchase() {
               <li key={s.who} className="flex flex-col overflow-hidden rounded-2xl bg-cream">
                 {s.img ? (
                   <figure>
-                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-auto w-full" />
+                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-auto w-full rounded-t-2xl" />
                     <figcaption className="px-5 pt-2 text-xs text-muted-foreground">{s.cap}</figcaption>
                   </figure>
                 ) : (

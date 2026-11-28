@@ -27,6 +27,7 @@ export function Figure({
   eager = false,
   className = "",
   contain = false,
+  imgClassName = "",
 }: {
   src: string;
   alt: string;
@@ -34,6 +35,7 @@ export function Figure({
   eager?: boolean;
   className?: string;
   contain?: boolean;
+  imgClassName?: string;
 }) {
   return (
     <figure className={className}>
@@ -43,7 +45,7 @@ export function Figure({
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         decoding="async"
-        className={`h-auto w-full rounded-2xl ${contain ? "object-contain" : "object-cover"}`}
+        className={`h-auto w-full rounded-2xl ${contain ? "object-contain" : "object-cover"} ${imgClassName}`}
       />
       {caption && <figcaption className="mt-2 text-xs opacity-70 md:text-sm">{caption}</figcaption>}
     </figure>
