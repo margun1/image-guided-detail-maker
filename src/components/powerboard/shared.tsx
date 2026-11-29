@@ -12,7 +12,7 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
     "inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 md:text-lg";
   const styles =
     variant === "orange"
-      ? "group/cta gap-3 bg-orange text-navy hover:bg-orange/85 focus-visible:outline-[color:var(--cta-focus,var(--color-brand-blue))]"
+      ? "gap-3 bg-orange text-navy hover:bg-orange/85 focus-visible:outline-[color:var(--cta-focus,var(--color-brand-blue))]"
       : "border-2 border-background text-background hover:bg-background hover:text-navy focus-visible:outline-orange";
   return (
     <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
@@ -20,7 +20,7 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
       {variant === "orange" && (
         <CircleArrowRight
           aria-hidden="true"
-          className="size-5 shrink-0 motion-safe:group-hover/cta:animate-cta-arrow motion-safe:group-focus-visible/cta:animate-cta-arrow"
+          className="size-5 shrink-0 motion-safe:animate-cta-arrow"
         />
       )}
     </a>
