@@ -41,7 +41,7 @@ export function Hero() {
         </ul>
         <div className="mt-8">
           <CtaButton>
-            <span className="text-center leading-tight">
+            <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
               우리집 전기요금 다이어트
               <br />
               Let's Go !!

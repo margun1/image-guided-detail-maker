@@ -113,7 +113,7 @@ export function Purchase() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <CtaButton>
-              <span className="text-center leading-tight">
+              <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
                 우리집 전기요금 다이어트
                 <br />
                 Let's Go !!
