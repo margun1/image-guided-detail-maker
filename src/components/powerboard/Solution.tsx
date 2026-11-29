@@ -65,8 +65,8 @@ export function Solution() {
                 {b.body.map((t) => (
                   <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}
-                <div className="mt-5">
-                  <FeatureChecklist items={b.features} mobileAlign="start" />
+                <div className="mt-5 max-md:-ml-8">
+                  <FeatureChecklist items={b.features} stackOnMobile />
                 </div>
               </div>
             </article>
