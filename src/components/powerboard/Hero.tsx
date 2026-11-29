@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { Container, CtaButton } from "./shared";
 
 export function Hero() {
@@ -23,10 +24,21 @@ export function Hero() {
           />
         </figure>
         {/* 선정 원문(설치·월말 예상 기능 확인 후 공개): POWERBOARD는 지금 쓰는 전력과 이번달 예상요금을 분전반 위에 항상 켜둡니다. 공사없이. 앱없이. */}
-        <p className="mx-auto mt-8 max-w-2xl text-base text-ink md:text-lg">
-          POWERBOARD는 지금 쓰는 전력과 전기요금 정보를 분전반 위에서 확인할 수 있도록 설계했습니다.
+        <p className="mx-auto mt-8 max-w-2xl text-center text-base text-ink md:text-lg">
+          POWERBOARD는 지금 쓰는 전력과 전기요금 정보를
+          <br />
+          분전반 위에서 확인할 수 있도록 설계했습니다.
         </p>
-        <p className="mt-2 text-lg font-bold text-navy">앱 없이도 기본 기능을 바로.</p>
+        <ul className="mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-x-4 gap-y-2 rounded-lg bg-brand-neutral px-3 py-2 text-sm font-bold text-navy">
+          {["전기 공사 없이", "앱 없이", "항상 켜진 화면"].map((feature) => (
+            <li key={feature} className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="grid size-4 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
+                <Check className="size-3" />
+              </span>
+              {feature}
+            </li>
+          ))}
+        </ul>
         <div className="mt-8">
           <CtaButton>우리집 전기요금 다이어트 Let's Go !!</CtaButton>
         </div>
