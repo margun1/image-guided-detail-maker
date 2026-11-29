@@ -25,7 +25,9 @@ export function Hero() {
         </figure>
         {/* 선정 원문(설치·월말 예상 기능 확인 후 공개): POWERBOARD는 지금 쓰는 전력과 이번달 예상요금을 분전반 위에 항상 켜둡니다. 공사없이. 앱없이. */}
         <p className="mx-auto mt-8 max-w-2xl text-center text-base text-ink md:text-lg">
-          POWERBOARD는 지금 쓰는 전력과 전기요금 정보를
+          <span className="whitespace-nowrap text-[clamp(0.65625rem,3.35vw,1rem)] md:text-lg">
+            <strong className="text-[1.25em] font-black">POWERBOARD</strong>는 지금 쓰는 전력과 전기요금 정보를
+          </span>
           <br />
           분전반 위에서 확인할 수 있도록 설계했습니다.
         </p>
