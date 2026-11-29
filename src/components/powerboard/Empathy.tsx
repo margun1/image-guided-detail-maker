@@ -37,7 +37,9 @@ export function Empathy() {
         <p className="mx-auto mt-12 max-w-3xl text-center text-2xl font-extrabold leading-snug text-navy md:text-4xl">
           참으라고 말하지 않습니다.
           <br />
-          지금 얼마를 쓰고 있는지 보여줍니다.
+          지금 얼마를 쓰고 있는지
+          <br />
+          보여줍니다.
         </p>
       </Container>
     </section>

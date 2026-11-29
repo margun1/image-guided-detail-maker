@@ -1,5 +1,4 @@
-import { Check } from "lucide-react";
-import { Container, CtaButton } from "./shared";
+import { Container, CtaButton, FeatureChecklist } from "./shared";
 
 export function Hero() {
   return (
@@ -33,16 +32,9 @@ export function Hero() {
           <br />
           <span className="underline underline-offset-4">분전반 위에서 확인할 수 있도록 설계</span>했습니다.
         </p>
-        <ul className="mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
-          {["전기 공사 없이", "앱 없이", "항상 켜진 화면"].map((feature) => (
-            <li key={feature} className="flex items-center gap-2 whitespace-nowrap">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
-                <Check className="size-3.5" />
-              </span>
-              {feature}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <FeatureChecklist items={["전기 공사 없이", "앱 없이", "항상 켜진 화면"]} />
+        </div>
         <div className="mt-8">
           <CtaButton>
             <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">

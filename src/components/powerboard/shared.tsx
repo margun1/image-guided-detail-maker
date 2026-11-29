@@ -1,4 +1,4 @@
-import { CircleArrowRight } from "lucide-react";
+import { Check, CircleArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export const CTA_URL = "https://enerinfra.github.io/?lang=ko";
@@ -24,6 +24,21 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
         />
       )}
     </a>
+  );
+}
+
+export function FeatureChecklist({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
+      {items.map((feature) => (
+        <li key={feature} className="flex items-center gap-2 whitespace-nowrap">
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
+            <Check className="size-3.5" />
+          </span>
+          {feature}
+        </li>
+      ))}
+    </ul>
   );
 }
 
