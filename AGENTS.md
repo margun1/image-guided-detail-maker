@@ -29,6 +29,9 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## GitHub workflow
+- After verifying each completed project change, commit it and push it to the connected GitHub branch.
+
 ## POWERBOARD detail page
 - Sections live in src/components/powerboard/ as one component each (Header, Hero, Empathy, Solution, Differentiation, Trust, Purchase, Faq); why: spec requires independent sections.
 - Keep the original full-width section layout with shared Container/Figure helpers; preserve separately requested image replacements and uncropped customer photos when restoring presentation changes.
