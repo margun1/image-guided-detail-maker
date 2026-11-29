@@ -35,7 +35,7 @@ export function Purchase() {
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
           <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink" />
           <div>
-            <p className="text-sm font-bold text-navy">01 · 상품 정보</p>
+            <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 상품 정보</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">스마트폰 앱은 선택, 기본 기능은 제품에서 바로.</h3>
             <p className="mt-3 text-ink">전력 측정기와 분전반 커버 일체형 디스플레이.</p>
             <table className="mt-6 w-full text-left text-sm">
@@ -53,7 +53,7 @@ export function Purchase() {
         </div>
 
         <div className="mt-16">
-          <p className="text-sm font-bold text-navy">02 · 설치 안내</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">02 · 설치 안내</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>, 전기가 보입니다.</h3>
           <p className="mt-3 text-ink">설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.</p>
           <p className="mt-1 text-ink">내부 CT 센서는 등록 전기공사업체 등 전문업체의 설치가 필요합니다.</p>
@@ -62,7 +62,7 @@ export function Purchase() {
         </div>
 
         <div className="mt-16">
-          <p className="text-sm font-bold text-navy">03 · 구매 및 사후관리</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">03 · 구매 및 사후관리</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">구매부터 설치, 사용까지 필요한 정보를 확인하세요.</h3>
           <div className="mt-6 rounded-2xl bg-brand-neutral p-5">
             <Headphones className="size-7 text-navy" aria-hidden />
@@ -72,7 +72,7 @@ export function Purchase() {
         </div>
 
         <div className="mt-16">
-          <p className="text-sm font-bold text-navy">04 · 고객별 도입 안내</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 도입 안내</p>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
               <li key={s.who} className="flex flex-col overflow-hidden rounded-2xl bg-brand-neutral">
