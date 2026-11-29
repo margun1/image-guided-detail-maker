@@ -30,7 +30,7 @@ const BENEFITS = [
   },
   {
     no: "혜택 03 · 사용 편의성",
-    title: <>매일 지나치는 분전반이{" "}<br className="md:hidden" /><span className="text-brand-red">에너지 관리 장치</span>로.</>,
+    title: <>매일 지나치는 분전반이<br /><span className="text-brand-red">에너지관리장치</span>로</>,
     body: [],
     features: ["분전반 커버 일체형", "상시 모니터링", "앱과 인터넷 없이도 기본 기능 사용"],
     img: entry1.url,
@@ -60,7 +60,7 @@ export function Solution() {
                   </svg>
                   {b.no}
                 </p>
-                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.35cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4cqw)]" : "max-md:whitespace-nowrap text-[min(1.5rem,7.5cqw)] md:text-[28px]"}`}>{b.title}</h3>
+                <h3 className={`mt-2 font-extrabold leading-[1.6] text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.35cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4cqw)]" : "whitespace-nowrap text-[min(1.5rem,7.5cqw)] md:text-[28px]"}`}>{b.title}</h3>
                 {b.body.map((t) => (
                   <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}
@@ -73,7 +73,7 @@ export function Solution() {
         </div>
         <div className="mx-auto mt-16 grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 md:mt-24">
           <figure className="row-span-2 grid grid-rows-subgrid">
-            <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-4 py-1 text-center text-lg font-bold text-navy sm:text-xl">변경전</figcaption>
+            <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-4 py-1 text-center text-2xl font-bold leading-[1.6] text-navy md:text-[28px]">변경전</figcaption>
             <div className="self-center overflow-hidden rounded-xl">
               <img
                 src="/powerboard-before.webp"
@@ -87,7 +87,7 @@ export function Solution() {
           </figure>
           <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
           <figure className="row-span-2 grid grid-rows-subgrid">
-            <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-lg font-bold text-navy sm:text-xl">변경후</figcaption>
+            <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-2xl font-bold leading-[1.6] text-navy md:text-[28px]">변경후</figcaption>
             <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
               <img
                 src="/powerboard-hero.webp"

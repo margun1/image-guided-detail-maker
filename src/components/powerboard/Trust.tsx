@@ -1,4 +1,4 @@
-import { ShieldCheck, Wrench, Headphones } from "lucide-react";
+import { ChevronDown, ChevronUp, ShieldCheck, Wrench, Headphones } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
 import { Container, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
@@ -9,6 +9,7 @@ const BARS = [
 ];
 const MIN = 12;
 const MAX = 16;
+const SAVINGS = "7.1% 감소";
 
 function barHeight(value: number) {
   return `${((value - MIN) / (MAX - MIN)) * 100}%`;
@@ -44,24 +45,38 @@ export function Trust() {
 
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">02 · 에너지 절감 데이터</p>
-            <h3 className="mt-3 whitespace-nowrap text-center text-[min(1.5rem,6.1cqw)] font-extrabold leading-snug text-navy">
+            <h3 className="mt-3 whitespace-nowrap text-center text-[min(1.5rem,6.1cqw)] font-extrabold leading-[1.6] text-navy">
               첫 실측 3가구,
               <br />
               설치 전후 일평균 전력사용량
               <br />
-              <span className="text-brand-red">7.1% 감소</span>
+              <span className="text-brand-red">{SAVINGS}</span>
             </h3>
             <p className="mt-2 text-center text-ink">하루 평균 14.8kWh → 13.8kWh</p>
             <p className="mt-5 text-right text-xs text-brand-slate">세로축 확대 · {MIN}–{MAX}kWh</p>
-            <div className="relative mt-2 flex h-80 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh, 세로축을 12kWh부터 16kWh까지 확대한 막대 그래프">
+            <div className="relative mt-2 flex h-80 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label={`일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh, ${SAVINGS}, 세로축을 12kWh부터 16kWh까지 확대한 막대 그래프`}>
               <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand-slate" style={{ bottom: barHeight(BARS[0].value) }} />
               {BARS.map((b, i) => (
                 <div
                   key={b.label}
-                  className={`relative flex-1 rounded-t-lg text-center ${i === 0 ? "bg-brand-silver" : "bg-brand-blue"}`}
+                  className={`relative flex flex-1 items-center justify-center rounded-t-lg text-center ${i === 0 ? "bg-brand-silver text-navy" : "bg-brand-blue text-white"}`}
                   style={{ height: barHeight(b.value) }}
                 >
-                  <span className="absolute inset-x-0 bottom-full mx-auto mb-1 w-fit bg-background px-1 text-sm font-bold text-navy">{b.value}kWh</span>
+                  <span className="text-lg font-bold leading-[1.6]">{b.value}kWh</span>
+                  {i === 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute bottom-full left-0 flex items-center gap-1 whitespace-nowrap text-brand-red sm:left-2"
+                      style={{ height: `${((BARS[0].value - b.value) / (b.value - MIN)) * 100}%` }}
+                    >
+                      <div className="relative h-full w-4 shrink-0">
+                        <span className="absolute inset-y-1.5 left-1/2 -translate-x-1/2 border-l-2 border-current" />
+                        <ChevronUp className="absolute top-0 size-4" />
+                        <ChevronDown className="absolute bottom-0 size-4" />
+                      </div>
+                      <span className="bg-background px-1 text-xs font-extrabold leading-[1.6] sm:text-sm">{SAVINGS}</span>
+                    </div>
+                  )}
                 </div>
               ))}
               <span className="absolute bottom-0 right-full mr-1 text-xs text-brand-slate">{MIN}</span>
@@ -110,13 +125,17 @@ export function Trust() {
               </div>
               <img src="/enerinfra-logo.svg" alt="ENERINFRA 로고" width={2048} height={416} className="h-auto w-24 shrink-0 sm:w-28" />
             </div>
-            <h3 className="mt-3 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
-              에너지를 데이터로,
-              <br />
+            <h3 className="mt-3 text-[22px] font-extrabold leading-[1.6] text-navy md:whitespace-nowrap md:text-[min(1.625rem,5.5cqw)]">
+              에너지를 데이터로,{" "}
+              <br className="md:hidden" />
               관리를 성과로.
             </h3>
-            <ul className="mt-4 space-y-2 text-ink md:text-lg">
-              <li>에너지 복지에서 탄소중립까지 생각하는 주식회사 에너인프라</li>
+            <ul className="mt-4 space-y-2 leading-[1.6] text-ink md:text-lg">
+              <li>
+                <span className="whitespace-nowrap text-[min(1em,4.55cqw)]">에너지 복지에서 탄소중립까지 생각하는</span>
+                <br />
+                주식회사 에너인프라
+              </li>
               <li>우리집의 작은 절약이 모두의 따뜻한 미래로.</li>
               <li>가정에서 학교까지, 함께 만들어가는 탄소중립.</li>
               <li>
