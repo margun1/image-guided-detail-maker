@@ -29,11 +29,11 @@ export function Hero() {
           <br />
           분전반 위에서 확인할 수 있도록 설계했습니다.
         </p>
-        <ul className="mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-x-4 gap-y-2 rounded-lg bg-brand-neutral px-3 py-2 text-sm font-bold text-navy">
+        <ul className="mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
           {["전기 공사 없이", "앱 없이", "항상 켜진 화면"].map((feature) => (
-            <li key={feature} className="flex items-center gap-1.5 whitespace-nowrap">
-              <span className="grid size-4 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
-                <Check className="size-3" />
+            <li key={feature} className="flex items-center gap-2 whitespace-nowrap">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
+                <Check className="size-3.5" />
               </span>
               {feature}
             </li>

@@ -30,6 +30,13 @@
  */
 
 @theme inline {
+  --animate-cta-dot: cta-dot 850ms ease-in-out infinite alternate;
+
+  @keyframes cta-dot {
+    from { transform: translateX(0); }
+    to { transform: translateX(8px); }
+  }
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
