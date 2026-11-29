@@ -33,7 +33,7 @@ export function Purchase() {
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink" />
+          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink md:self-center" />
           <div>
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 상품 정보</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
@@ -80,12 +80,12 @@ export function Purchase() {
           <div className="mt-6 rounded-2xl bg-brand-neutral p-5">
             <Headphones className="size-7 text-navy" aria-hidden />
             <p className="mt-3 font-bold text-navy">품질보증·A/S</p>
-            <p className="mt-1 text-sm text-ink">품질보증 및 A/S 관련 사항은 도입 상담 시 확인해 주세요.</p>
+            <p className="mt-1 text-sm text-ink">품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.</p>
           </div>
         </div>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 도입 안내</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 문의 안내</p>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
               <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl bg-brand-neutral">
@@ -114,10 +114,9 @@ export function Purchase() {
       <div className="mt-20 bg-navy [--cta-focus:var(--color-orange)] py-16 text-center text-background md:py-24">
         <Container>
           <ul className="space-y-1 text-background/80 md:text-lg">
-            <li>POWERBOARD의 제품 정보를 더 자세히 알아보세요.</li>
-            <li>제품 카탈로그 및 제안서 문의.</li>
-            <li>기업·공공기관·학교 도입 문의.</li>
-            <li>주식회사 에너인프라 공식 홈페이지 바로가기.</li>
+            <li><strong className="text-[1.25em] font-black text-white">POWERBOARD</strong>의 제품 정보를 더 자세히 알아보세요.</li>
+            <li><strong className="font-bold text-white">제품 카탈로그</strong> 및 <strong className="font-bold text-white">제안서 문의</strong>.</li>
+            <li><strong className="font-bold text-white">기업·공공기관·학교</strong> 문의 상담.</li>
           </ul>
           <p className="mt-8 text-[30px] font-extrabold leading-tight md:text-[44px]">
             에너지가 <span className="text-enerinfra-orange">보이면</span>,
