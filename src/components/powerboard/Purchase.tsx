@@ -1,5 +1,4 @@
 import { Truck, Repeat, Headphones, House, Building2, Landmark, School } from "lucide-react";
-import productFront from "@/assets/product-front.jpg.asset.json";
 import beforeAfter from "@/assets/before-after-corrected.png.asset.json";
 import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
@@ -34,7 +33,7 @@ export function Purchase() {
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src={productFront.url} alt="POWERBOARD 제품 정면" caption="화면 수치는 예시입니다." contain className="text-ink" />
+          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" caption="화면 수치는 예시입니다." contain className="text-ink" />
           <div>
             <p className="text-sm font-bold text-orange-deep">01 · 상품 정보</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">스마트폰 앱은 선택, 기본 기능은 제품에서 바로.</h3>
