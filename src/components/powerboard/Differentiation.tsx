@@ -1,6 +1,5 @@
 import { Gauge, Layers, HandHeart } from "lucide-react";
 import productFront from "@/assets/product-front.jpg.asset.json";
-import living from "@/assets/livingroom-display.png.asset.json";
 import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
 import { Container, Figure, STAGED } from "./shared";
@@ -44,12 +43,9 @@ export function Differentiation() {
           <Figure src={productFront.url} alt="POWERBOARD 제품 화면 확대" caption="실제 제품 화면 · 화면 수치는 예시입니다." contain className="text-ink" />
         </div>
 
-        <article className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src={living.url} alt="따뜻한 거실 벽에 설치된 POWERBOARD 에너지 디스플레이" caption={STAGED} />
-          <div>
-            <p className="text-sm font-bold text-orange">POINT 03 · 사용 방식</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이, 일상에서 바로 확인하세요.</h3>
-          </div>
+        <article className="mt-16">
+          <p className="text-sm font-bold text-orange">POINT 03 · 사용 방식</p>
+          <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이, 일상에서 바로 확인하세요.</h3>
         </article>
 
         <div className="mt-16">
