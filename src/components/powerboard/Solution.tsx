@@ -87,12 +87,14 @@ export function Solution() {
           <ArrowRight className="size-6 text-brand-red sm:size-10" aria-hidden="true" />
           <figure>
             <figcaption className="mb-2 text-center text-sm font-bold text-navy">변경 후</figcaption>
-            <div className="overflow-hidden rounded-xl">
+            <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
               <img
-                src={beforeAfter.url}
+                src="/powerboard-hero.webp"
                 alt="POWERBOARD로 교체한 분전반 커버"
+                width={1360}
+                height={1156}
                 loading="lazy"
-                className="block h-auto w-[200%] max-w-none -translate-x-1/2"
+                className="absolute -left-[5.3%] -top-[14.5%] h-auto w-[113.2%] max-w-none"
               />
             </div>
           </figure>
