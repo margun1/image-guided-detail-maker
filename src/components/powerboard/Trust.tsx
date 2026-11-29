@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronUp, ShieldCheck, Wrench, Headphones } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
-import { Container, Figure, Wordmark } from "./shared";
+import { Container, CtaButton, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
 
 const BARS = [
@@ -154,6 +154,15 @@ export function Trust() {
         </div>
 
         <Faq />
+        <div className="mt-8 text-center">
+          <CtaButton href="https://enerinfra.github.io/contact.html?lang=ko">
+            <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
+              POWERBOARD
+              <br />
+              문의하러가기
+            </span>
+          </CtaButton>
+        </div>
       </Container>
     </section>
   );
