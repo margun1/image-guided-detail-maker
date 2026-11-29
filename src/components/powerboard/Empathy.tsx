@@ -34,10 +34,10 @@ export function Empathy() {
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-12 max-w-3xl text-center text-2xl font-extrabold leading-snug text-navy md:text-4xl">
+        <p className="mx-auto mt-12 max-w-3xl text-center text-[clamp(1.25rem,6.5vw,1.5rem)] font-extrabold leading-snug text-navy md:text-4xl">
           참으라고 말하지 않습니다.
           <br />
-          지금 얼마를 쓰고 있는지
+          <span className="text-[1.5em] text-brand-red">지금</span> 얼마를 쓰고 있는지
           <br />
           보여줍니다.
         </p>

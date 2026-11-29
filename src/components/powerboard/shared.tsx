@@ -31,7 +31,7 @@ export function FeatureChecklist({ items }: { items: readonly string[] }) {
   return (
     <ul className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
       {items.map((feature) => (
-        <li key={feature} className="flex items-center gap-2 whitespace-nowrap">
+        <li key={feature} className="flex items-center gap-2 break-keep text-left">
           <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
             <Check className="size-3.5" />
           </span>

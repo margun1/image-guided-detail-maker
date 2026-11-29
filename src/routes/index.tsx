@@ -7,7 +7,7 @@ import { Differentiation } from "@/components/powerboard/Differentiation";
 import { Trust } from "@/components/powerboard/Trust";
 import { Purchase } from "@/components/powerboard/Purchase";
 
-const TITLE = "POWERBOARD | 에너지가 보이면, 절약이 시작됩니다. | 에너인프라";
+const TITLE = "POWERBOARD | 에너지가 보이면, 절약이 시작됩니다! | 에너인프라";
 const DESC =
   "분전반 커버 일체형 에너지 모니터링 POWERBOARD. 전력 사용량과 전기요금 정보를 확인하고 일상 속 에너지 절약을 시작하세요.";
 

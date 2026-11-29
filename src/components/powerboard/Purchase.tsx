@@ -109,7 +109,7 @@ export function Purchase() {
           <p className="mt-8 text-[30px] font-extrabold leading-tight md:text-[44px]">
             에너지가 <span className="text-yellow-300">보이면</span>,
             <br />
-            <span className="text-orange">절약이 시작됩니다.</span>
+            <span className="text-orange">절약이 시작됩니다!</span>
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <CtaButton>
