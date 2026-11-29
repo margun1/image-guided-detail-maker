@@ -27,8 +27,8 @@ export function Hero() {
         <p className="mx-auto mt-8 max-w-2xl text-center text-base text-ink max-md:-mx-2 md:text-lg">
           <span className="whitespace-nowrap text-[clamp(0.65625rem,3.35vw,1rem)] md:text-lg">
             <strong className="text-[1.25em] font-black">POWERBOARD</strong>는 지금 쓰는{" "}
-            <span className="text-[1.15em]">전력</span>과{" "}
-            <span className="text-[1.15em]">전기요금 정보</span>를
+            <span className="text-[1.15em] font-bold">전력</span>과{" "}
+            <span className="text-[1.15em] font-bold">전기요금정보</span>를
           </span>
           <br />
           <span className="underline underline-offset-4">분전반 위에서 확인할 수 있도록 설계</span>했습니다.
