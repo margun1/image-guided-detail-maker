@@ -15,12 +15,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-border bg-background/95 backdrop-blur">
       <div className="mx-auto max-w-[1080px] px-3 sm:px-5 md:px-12">
-        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-          <a href="#hero" className="flex w-fit min-w-0 flex-col leading-tight text-navy">
+        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-2">
+          <a href="#hero" className="flex w-fit min-w-0 max-w-full flex-col leading-tight text-navy">
             <Wordmark className="text-[0.625rem] sm:text-sm" />
-            <span className="mt-1 break-keep text-sm/tight font-semibold sm:text-xl/tight">주식회사 에너인프라</span>
+            <span className="mt-1 break-keep text-xs/tight font-semibold sm:text-lg/tight">주식회사 에너인프라</span>
           </a>
-          <a href="#hero" className="text-center text-sm font-black tracking-wide text-navy sm:text-xl">
+          <a href="#hero" className="text-center text-[calc(0.875rem+5pt)] font-black text-navy sm:tracking-wide sm:text-[calc(1.25rem+5pt)]">
             POWERBOARD
           </a>
           <img
