@@ -1,0 +1,35 @@
+import { ArrowRight } from "lucide-react";
+
+export function ProductComparison({ className = "" }: { className?: string }) {
+  return (
+    <div className={`mx-auto grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 ${className}`}>
+      <figure className="row-span-2 grid grid-rows-subgrid">
+        <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-2 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경전</figcaption>
+        <div className="self-center overflow-hidden rounded-xl">
+          <img
+            src="/powerboard-before.webp"
+            alt="기존 분전반 커버"
+            loading="lazy"
+            width={900}
+            height={600}
+            className="block h-auto w-full"
+          />
+        </div>
+      </figure>
+      <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
+      <figure className="row-span-2 grid grid-rows-subgrid">
+        <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-2 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경후</figcaption>
+        <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
+          <img
+            src="/powerboard-hero.webp"
+            alt="POWERBOARD로 교체한 분전반 커버"
+            width={1360}
+            height={1156}
+            loading="lazy"
+            className="absolute -left-[5.3%] -top-[14.5%] h-auto w-[113.2%] max-w-none"
+          />
+        </div>
+      </figure>
+    </div>
+  );
+}

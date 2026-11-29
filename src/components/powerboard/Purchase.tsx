@@ -1,9 +1,9 @@
 import { Headphones, House, Building2, Landmark, School } from "lucide-react";
-import beforeAfter from "@/assets/before-after-corrected.png.asset.json";
 import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-warm-room.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
+import { ProductComparison } from "./ProductComparison";
 import { Container, CtaButton, Figure } from "./shared";
 
 const SPECS = [
@@ -36,15 +36,26 @@ export function Purchase() {
           <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink" />
           <div>
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 상품 정보</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">스마트폰 앱은 선택, 기본 기능은 제품에서 바로.</h3>
-            <p className="mt-3 text-ink">전력 측정기와 분전반 커버 일체형 디스플레이.</p>
-            <table className="mt-6 w-full text-left text-sm">
-              <caption className="mb-2 text-left font-bold text-navy">개발 시제품 사양</caption>
+            <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
+              스마트폰 앱은 선택,
+              <br />
+              기본기능은 제품에서 바로.
+            </h3>
+            <p className="mt-3 font-bold text-ink">전력측정기 + 분전반 커버 일체형 디스플레이</p>
+            <table className="mt-6 w-full text-left text-base">
+              <caption className="mb-2 text-center text-lg font-bold text-navy md:text-xl">개발 시제품 사양</caption>
               <tbody className="divide-y divide-brand-border border-y border-brand-border">
                 {SPECS.map(([k, v]) => (
                   <tr key={k}>
-                    <th scope="row" className="w-28 py-3 pr-3 font-semibold text-navy">{k}</th>
-                    <td className="py-3 text-ink">{v}</td>
+                    <th scope="row" className="w-0 py-3 pr-4 align-top font-semibold text-navy">
+                      <span className="sr-only">{k}</span>
+                      <span aria-hidden="true" className="flex w-[5em] justify-between">
+                        {[...k.replaceAll(" ", "")].map((character, index) => (
+                          <span key={index}>{character}</span>
+                        ))}
+                      </span>
+                    </th>
+                    <td className="py-3 font-bold text-ink md:text-lg">{v}</td>
                   </tr>
                 ))}
               </tbody>
@@ -56,9 +67,7 @@ export function Purchase() {
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">02 · 설치 안내</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>, 전기가 보입니다.</h3>
           <p className="mt-3 text-ink">설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.</p>
-          <p className="mt-1 text-ink">내부 CT 센서는 등록 전기공사업체 등 전문업체의 설치가 필요합니다.</p>
-          {/* install-finished-diagram.jpg 제공 시 비교 이미지 앞에 삽입 */}
-          <Figure src={beforeAfter.url} alt="분전반 커버 교체 전과 후 비교" contain className="mt-6 text-ink" />
+          <ProductComparison className="mt-6" />
         </div>
 
         <div className="mt-16">
