@@ -4,7 +4,7 @@ export function ProductComparison({ className = "" }: { className?: string }) {
   return (
     <div className={`mx-auto grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 ${className}`}>
       <figure className="row-span-2 grid grid-rows-subgrid">
-        <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-2 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경전</figcaption>
+        <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-1 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경 전</figcaption>
         <div className="self-center overflow-hidden rounded-xl">
           <img
             src="/powerboard-before.webp"
@@ -18,7 +18,7 @@ export function ProductComparison({ className = "" }: { className?: string }) {
       </figure>
       <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
       <figure className="row-span-2 grid grid-rows-subgrid">
-        <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-2 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경후</figcaption>
+        <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-1 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">변경 후</figcaption>
         <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
           <img
             src="/powerboard-hero.webp"

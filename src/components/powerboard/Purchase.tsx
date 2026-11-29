@@ -43,11 +43,11 @@ export function Purchase() {
             </h3>
             <p className="mt-3 font-bold text-ink">전력측정기 + 분전반 커버 일체형 디스플레이</p>
             <table className="mt-6 w-full text-left text-base">
-              <caption className="mb-2 text-center text-lg font-bold text-navy md:text-xl">개발 시제품 사양</caption>
+              <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">개발 시제품 사양</caption>
               <tbody className="divide-y divide-brand-border border-y border-brand-border">
                 {SPECS.map(([k, v]) => (
                   <tr key={k}>
-                    <th scope="row" className="w-0 py-3 pr-4 align-top font-semibold text-navy">
+                    <th scope="row" className="w-0 border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
                       <span className="sr-only">{k}</span>
                       <span aria-hidden="true" className="flex w-[5em] justify-between">
                         {[...k.replaceAll(" ", "")].map((character, index) => (
@@ -55,7 +55,7 @@ export function Purchase() {
                         ))}
                       </span>
                     </th>
-                    <td className="py-3 font-bold text-ink md:text-lg">{v}</td>
+                    <td className="py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg">{v}</td>
                   </tr>
                 ))}
               </tbody>
