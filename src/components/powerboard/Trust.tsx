@@ -27,7 +27,7 @@ export function Trust() {
         {/* 01 후기 — ir-testimonial-excerpt.png / validation-nine-homes.png 제공 시 이 카드 옆에 삽입 */}
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
-            <p className="text-sm font-bold text-navy">01 · 실제 고객 후기 및 행동 변화</p>
+            <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 실제 고객 후기 및 행동 변화</p>
             <blockquote className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] whitespace-nowrap text-[min(1.5rem,6.5cqw)] font-extrabold leading-snug text-navy">
               <span>「</span>
               <div>
@@ -50,7 +50,7 @@ export function Trust() {
           </article>
 
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
-            <p className="text-sm font-bold text-navy">02 · 에너지 절감 데이터</p>
+            <p className="text-lg font-bold leading-snug text-navy md:text-xl">02 · 에너지 절감 데이터</p>
             <h3 className="mt-3 whitespace-nowrap text-center text-[min(1.5rem,6.1cqw)] font-extrabold leading-[1.6] text-navy">
               첫 실측 3가구,
               <br />
@@ -99,7 +99,7 @@ export function Trust() {
         </div>
 
         <div className="mt-12">
-          <p className="text-sm font-bold text-navy">03 · 안전성 · 사후관리</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">03 · 안전성 · 사후관리</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
             설치부터 사용까지,{" "}
             <br className="md:hidden" />
@@ -123,7 +123,7 @@ export function Trust() {
         <div className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" className="text-ink" />
           <div className="@container min-w-0">
-            <p className="text-sm font-bold text-navy">04 · BRAND STORY</p>
+            <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · BRAND STORY</p>
             <div className="mt-3 flex items-center justify-between gap-3">
               <div className="leading-tight text-navy">
                 <Wordmark className="block text-xs sm:text-sm" />
