@@ -19,7 +19,7 @@ const BENEFITS = [
       <>
         필요한 에너지는 쓰고,{" "}
         <br className="md:hidden" />
-        사용량은 <span className="text-brand-red">똑똑</span>하게 관리하세요!
+        사용량은 <span className="text-[1.2em] font-black text-brand-red">똑똑</span>하게 관리하세요!
       </>
     ),
     body: ["에너지바우처 사용량과 잔여량을 한 눈에 확인!!"],
@@ -30,7 +30,7 @@ const BENEFITS = [
   },
   {
     no: "혜택 03 · 사용 편의성",
-    title: <>매일 지나치는 분전반이 <span className="text-brand-red">에너지 관리 장치</span>로.</>,
+    title: <>매일 지나치는 분전반이{" "}<br className="md:hidden" /><span className="text-brand-red">에너지 관리 장치</span>로.</>,
     body: [],
     features: ["분전반 커버 일체형", "상시 모니터링", "앱과 인터넷 없이도 기본 기능 사용"],
     img: entry1.url,
@@ -60,7 +60,7 @@ export function Solution() {
                   </svg>
                   {b.no}
                 </p>
-                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.35cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4.15cqw)]" : "text-2xl md:text-[28px]"}`}>{b.title}</h3>
+                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.35cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4cqw)]" : "max-md:whitespace-nowrap text-[min(1.5rem,7.5cqw)] md:text-[28px]"}`}>{b.title}</h3>
                 {b.body.map((t) => (
                   <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}

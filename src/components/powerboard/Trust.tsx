@@ -14,7 +14,8 @@ export function Trust() {
     <section id="trust" className="bg-brand-ivory py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          보이는 에너지, 달라지는 일상.
+          <span className="max-md:block max-md:text-left">보이는 에너지,</span>{" "}
+          <span className="max-md:block max-md:text-right">달라지는 일상.</span>
         </h2>
 
         {/* 01 후기 — ir-testimonial-excerpt.png / validation-nine-homes.png 제공 시 이 카드 옆에 삽입 */}

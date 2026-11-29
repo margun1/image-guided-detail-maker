@@ -27,7 +27,7 @@ export function Differentiation() {
               에너지 관리
             </h3>
             <p className="mt-3 text-background/80">
-              <span className="max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">전력측정기 + 분전반 커버 일체형 디스플레이</span>
+              <span className="underline underline-offset-4 max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">전력측정기 + 분전반 커버 일체형 디스플레이</span>
               <br className="md:hidden" />로 구성
             </p>
           </article>
