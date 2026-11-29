@@ -112,7 +112,13 @@ export function Purchase() {
             <span className="text-orange">절약이 시작됩니다.</span>
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <CtaButton>우리집 전기요금 다이어트 Let's Go !!</CtaButton>
+            <CtaButton>
+              <span className="text-center leading-tight">
+                우리집 전기요금 다이어트
+                <br />
+                Let's Go !!
+              </span>
+            </CtaButton>
             <CtaButton variant="outline">에너인프라 공식 홈페이지 바로가기</CtaButton>
           </div>
         </Container>

@@ -40,7 +40,13 @@ export function Hero() {
           ))}
         </ul>
         <div className="mt-8">
-          <CtaButton>우리집 전기요금 다이어트 Let's Go !!</CtaButton>
+          <CtaButton>
+            <span className="text-center leading-tight">
+              우리집 전기요금 다이어트
+              <br />
+              Let's Go !!
+            </span>
+          </CtaButton>
         </div>
       </Container>
     </section>
