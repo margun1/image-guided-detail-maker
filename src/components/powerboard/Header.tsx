@@ -18,7 +18,7 @@ export function Header() {
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
           <a href="#hero" className="flex w-fit min-w-0 flex-col leading-tight text-navy">
             <Wordmark className="text-[0.625rem] sm:text-sm" />
-            <span className="mt-1 text-[0.625rem] font-semibold sm:text-xs">주식회사 에너인프라</span>
+            <span className="mt-1 break-keep text-sm/tight font-semibold sm:text-xl/tight">주식회사 에너인프라</span>
           </a>
           <a href="#hero" className="text-center text-sm font-black tracking-wide text-navy sm:text-xl">
             POWERBOARD
