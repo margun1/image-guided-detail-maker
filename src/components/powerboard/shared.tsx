@@ -30,13 +30,17 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
 export function FeatureChecklist({
   items,
   stackOnMobile = false,
+  singleRowOnDesktop = false,
 }: {
   items: readonly string[];
   stackOnMobile?: boolean;
+  singleRowOnDesktop?: boolean;
 }) {
   return (
     <ul className={`mx-auto flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg ${
       stackOnMobile ? "max-md:flex-col" : ""
+    } ${
+      singleRowOnDesktop ? "md:flex-nowrap md:gap-x-2 md:px-2 md:text-xs lg:gap-x-3 lg:px-3 lg:text-sm xl:text-base md:[&>li]:gap-1 md:[&>li]:whitespace-nowrap md:[&>li>span]:size-4" : ""
     }`}>
       {items.map((feature) => (
         <li key={feature} className="flex items-center gap-2 break-keep text-left">
