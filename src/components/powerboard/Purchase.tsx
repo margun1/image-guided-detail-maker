@@ -4,7 +4,7 @@ import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-warm-room.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
-import { Container, CtaButton, Figure, Wordmark } from "./shared";
+import { Container, CtaButton, Figure } from "./shared";
 
 const SPECS = [
   ["외형", "175 × 140 × 26 mm"],
@@ -123,11 +123,6 @@ export function Purchase() {
           </div>
         </Container>
       </div>
-
-      <footer className="bg-background py-8 text-center">
-        <Wordmark className="text-navy" />
-        <p className="mt-2 text-sm text-ink">주식회사 에너인프라 · SEE IT. SAVE IT.</p>
-      </footer>
     </section>
   );
 }

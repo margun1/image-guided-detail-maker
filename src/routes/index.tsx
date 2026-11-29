@@ -6,6 +6,7 @@ import { Solution } from "@/components/powerboard/Solution";
 import { Differentiation } from "@/components/powerboard/Differentiation";
 import { Trust } from "@/components/powerboard/Trust";
 import { Purchase } from "@/components/powerboard/Purchase";
+import { Wordmark } from "@/components/powerboard/shared";
 
 const TITLE = "POWERBOARD | 에너지가 보이면, 절약이 시작됩니다! | 에너인프라";
 const DESC =
@@ -36,9 +37,13 @@ function Index() {
         <Empathy />
         <Solution />
         <Differentiation />
-        <Trust />
         <Purchase />
+        <Trust />
       </main>
+      <footer className="bg-background py-8 text-center">
+        <Wordmark className="text-navy" />
+        <p className="mt-2 text-sm text-ink">주식회사 에너인프라 · SEE IT. SAVE IT.</p>
+      </footer>
     </div>
   );
 }

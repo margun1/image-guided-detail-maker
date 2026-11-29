@@ -6,8 +6,8 @@ const NAV = [
   ["#empathy", "고민"],
   ["#solution", "해결"],
   ["#difference", "차별점"],
-  ["#trust", "신뢰"],
   ["#purchase", "도입 안내"],
+  ["#trust", "신뢰"],
 ] as const;
 
 export function Header() {
