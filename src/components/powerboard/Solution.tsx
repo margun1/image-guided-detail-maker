@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import family from "@/assets/family-energy.png.asset.json";
-import senior from "@/assets/senior-aircon-heating.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
 import { Container, FeatureChecklist, Figure } from "./shared";
 
@@ -24,9 +23,27 @@ const BENEFITS = [
     ),
     body: ["에너지바우처 사용량과 잔여량을 한 눈에 확인!!"],
     features: ["에너지 바우처"],
-    img: senior.url,
-    alt: "냉난방을 사용하는 실내에서 에너지 사용량을 관리하는 모습",
-    imgClass: "scale-[1.6]",
+    visual: (
+      <figure className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+        <img
+          src="/powerboard-voucher.webp"
+          alt="스마트폰의 에너지바우처 잔액과 사용 내역 화면"
+          width={960}
+          height={960}
+          loading="lazy"
+          className="h-auto w-full rounded-xl"
+        />
+        <ArrowRight className="size-6 text-brand-red" aria-hidden="true" />
+        <img
+          src="/powerboard-hero.webp"
+          alt="POWERBOARD 분전반 커버 일체형 디스플레이 제품 정면"
+          width={1360}
+          height={1156}
+          loading="lazy"
+          className="h-auto w-full rounded-xl"
+        />
+      </figure>
+    ),
   },
   {
     no: "혜택 03 · 사용 편의성",
@@ -51,7 +68,9 @@ export function Solution() {
           {BENEFITS.map((b, i) => (
             <article key={b.no} className={`grid items-center gap-8 md:gap-12 ${i === 0 ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : i === 1 ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "md:grid-cols-2"}`}>
               <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <Figure src={b.img} alt={b.alt} className="overflow-hidden rounded-2xl" imgClassName={`aspect-square ${"imgClass" in b ? b.imgClass : ""}`} />
+                {"visual" in b ? b.visual : (
+                  <Figure src={b.img} alt={b.alt} className="overflow-hidden rounded-2xl" imgClassName="aspect-square" />
+                )}
               </div>
               <div className="@container min-w-0 pl-8">
                 <p className="relative text-[28px] font-extrabold leading-snug text-navy md:text-[32px]">
