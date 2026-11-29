@@ -27,12 +27,21 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
   );
 }
 
-export function FeatureChecklist({ items }: { items: readonly string[] }) {
+export function FeatureChecklist({
+  items,
+  align = "center",
+}: {
+  items: readonly string[];
+  align?: "center" | "start";
+}) {
+  const leftAligned = align === "start";
   return (
-    <ul className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
+    <ul className={`flex w-fit flex-wrap gap-x-5 gap-y-3 rounded-lg bg-brand-neutral py-3 text-base font-bold text-navy md:text-lg ${
+      leftAligned ? "-ml-8 max-w-[calc(100%+2rem)] flex-col pl-8 pr-4" : "mx-auto max-w-full justify-center px-4"
+    }`}>
       {items.map((feature) => (
-        <li key={feature} className="flex items-center gap-2 break-keep text-left">
-          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange" aria-hidden="true">
+        <li key={feature} className="relative flex items-center gap-2 break-keep text-left">
+          <span className={`grid size-5 shrink-0 place-items-center rounded-full bg-orange ${leftAligned ? "absolute -left-7 top-1" : ""}`} aria-hidden="true">
             <Check className="size-3.5" />
           </span>
           {feature}

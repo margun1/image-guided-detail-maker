@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-aircon-heating.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
@@ -18,8 +18,8 @@ const BENEFITS = [
     no: "혜택 02 · 에너지 복지",
     title: (
       <>
-        필요한 에너지는 쓰고,
-        <br />
+        필요한 에너지는 쓰고,{" "}
+        <br className="md:hidden" />
         사용량은 <span className="text-brand-red">똑똑</span>하게 관리하세요!
       </>
     ),
@@ -50,21 +50,23 @@ export function Solution() {
         </h2>
         <div className="mt-14 space-y-16 md:space-y-24">
           {BENEFITS.map((b, i) => (
-            <article key={b.no} className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+            <article key={b.no} className={`grid items-center gap-8 md:gap-12 ${i === 1 ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "md:grid-cols-2"}`}>
               <div className={i % 2 === 1 ? "md:order-2" : ""}>
                 <Figure src={b.img} alt={b.alt} className="overflow-hidden rounded-2xl" imgClassName={`aspect-square ${"imgClass" in b ? b.imgClass : ""}`} />
               </div>
-              <div>
-                <p className="flex items-center gap-2 text-[28px] font-extrabold leading-snug text-navy md:text-[32px]">
-                  <Check className="size-6 shrink-0 text-brand-red" aria-hidden="true" />
+              <div className="@container min-w-0 pl-8">
+                <p className="relative text-[28px] font-extrabold leading-snug text-navy md:text-[32px]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute -left-8 top-[0.18em] size-6 fill-brand-red">
+                    <path d="M1.6 12.3c1.2-1.1 2.8-.8 3.8.3l3.4 3.8C12.3 10.7 16.7 5.1 22.9 2.7c.7-.3 1 .4.4.8-5.6 4.1-9.5 10.6-13 17.4-.6 1.1-1.9 1.2-2.7.2l-6-6.6c-.7-.8-.7-1.6 0-2.2Z" />
+                  </svg>
                   {b.no}
                 </p>
-                <h3 className={`mt-2 font-extrabold leading-snug text-navy md:text-[28px] ${i === 0 ? "max-md:-mx-2 max-md:whitespace-nowrap max-md:text-[clamp(0.9375rem,4.8vw,1.5rem)]" : "text-2xl"}`}>{b.title}</h3>
+                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.65cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4.15cqw)]" : "text-2xl md:text-[28px]"}`}>{b.title}</h3>
                 {b.body.map((t) => (
-                  <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:-mx-2 max-md:text-[clamp(0.6875rem,3.35vw,1.0625rem)] md:text-xl">{t}</p>
+                  <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}
                 <div className="mt-5">
-                  <FeatureChecklist items={b.features} />
+                  <FeatureChecklist items={b.features} align="start" />
                 </div>
               </div>
             </article>
