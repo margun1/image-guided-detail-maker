@@ -24,7 +24,7 @@ const BENEFITS = [
     body: ["에너지바우처 사용량과 잔여량을 한 눈에 확인!!"],
     features: ["에너지 바우처"],
     visual: (
-      <figure className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+      <figure className="grid grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-center gap-2 sm:gap-3">
         <img
           src="/powerboard-voucher.webp"
           alt="스마트폰의 에너지바우처 잔액과 사용 내역 화면"
