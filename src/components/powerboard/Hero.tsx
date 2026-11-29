@@ -1,4 +1,3 @@
-import productFront from "@/assets/product-front.jpg.asset.json";
 import { Container, CtaButton } from "./shared";
 
 export function Hero() {
@@ -14,10 +13,10 @@ export function Hero() {
         </h1>
         <figure className="mx-auto mt-10 max-w-2xl">
           <img
-            src={productFront.url}
+            src="/powerboard-hero.webp"
             alt="POWERBOARD 흰색 분전반 커버 일체형 제품 정면"
-            width={1920}
-            height={1633}
+            width={1360}
+            height={1156}
             loading="eager"
             fetchPriority="high"
             className="h-auto w-full rounded-2xl object-contain"
