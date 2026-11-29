@@ -4,12 +4,12 @@ export function Hero() {
   return (
     <section id="hero" className="bg-background py-16 md:py-24">
       <Container className="text-center">
-        <p className="text-sm font-bold tracking-[0.3em] text-orange-deep">SEE IT. SAVE IT.</p>
+        <p className="text-sm font-bold tracking-[0.3em] text-navy">SEE IT. SAVE IT.</p>
         <p className="mt-3 text-2xl font-black text-navy md:text-3xl">POWERBOARD</p>
         <h1 className="mx-auto mt-4 max-w-3xl text-[32px] font-extrabold leading-tight text-navy md:text-[52px]">
           에너지가 보이면,
           <br />
-          절약이 시작됩니다.
+          <span className="text-orange-deep">절약이 시작됩니다.</span>
         </h1>
         <figure className="mx-auto mt-10 max-w-2xl">
           <img

@@ -31,7 +31,7 @@ export function Faq() {
     <div className="mt-16">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-bold text-orange-deep">05 · FAQ</p>
+          <p className="text-sm font-bold text-navy">05 · FAQ</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">자주 묻는 질문</h3>
         </div>
         <button
@@ -42,7 +42,7 @@ export function Faq() {
           {allOpen ? "전체 닫기" : "전체 펼치기"}
         </button>
       </div>
-      <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl bg-background">
+      <ul className="mt-6 divide-y divide-brand-border overflow-hidden rounded-2xl bg-background">
         {FAQ.map(([q, a], i) => {
           const isOpen = open.has(i);
           return (

@@ -51,14 +51,14 @@ export function Solution() {
                 <Figure src={b.img} alt={b.alt} className="text-ink" imgClassName={b.imgClass} />
               </div>
               <div>
-                <p className="text-sm font-bold text-orange-deep">{b.no}</p>
+                <p className="text-sm font-bold text-navy">{b.no}</p>
                 <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">{b.title}</h3>
                 {b.body.map((t) => (
                   <p key={t} className="mt-3 text-ink md:text-lg">{t}</p>
                 ))}
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {b.features.map((f) => (
-                    <li key={f} className="rounded-full bg-cream px-4 py-2 text-sm font-semibold text-navy">{f}</li>
+                    <li key={f} className="rounded-full bg-brand-neutral px-4 py-2 text-sm font-semibold text-navy">{f}</li>
                   ))}
                 </ul>
               </div>

@@ -11,7 +11,7 @@ const ITEMS = [
 
 export function Empathy() {
   return (
-    <section id="empathy" className="bg-beige py-16 md:py-24">
+    <section id="empathy" className="bg-brand-ivory py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
           전기는 매일 쓰는데,

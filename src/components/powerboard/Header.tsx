@@ -13,7 +13,7 @@ const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-brand-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between px-5 md:px-12">
         <a href="#hero" className="flex min-w-0 items-center gap-3 text-navy">
           <Wordmark className="text-sm" />
@@ -21,7 +21,7 @@ export function Header() {
         </a>
         <nav className="hidden gap-6 md:flex" aria-label="섹션 이동">
           {NAV.map(([h, l]) => (
-            <a key={h} href={h} className="text-sm font-medium text-ink hover:text-orange-deep">
+            <a key={h} href={h} className="text-sm font-medium text-ink hover:text-brand-blue">
               {l}
             </a>
           ))}
@@ -37,7 +37,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-border bg-background px-5 pb-3 md:hidden" aria-label="모바일 섹션 이동">
+        <nav className="border-t border-brand-border bg-background px-5 pb-3 md:hidden" aria-label="모바일 섹션 이동">
           {NAV.map(([h, l]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="block py-3 font-medium text-ink">
               {l}
