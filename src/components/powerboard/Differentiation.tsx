@@ -2,7 +2,7 @@ import { Gauge, Layers, HandHeart } from "lucide-react";
 import productFront from "@/assets/product-front.jpg.asset.json";
 import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
-import { Container, Figure } from "./shared";
+import { Container, CtaButton, Figure } from "./shared";
 
 export function Differentiation() {
   return (
@@ -24,17 +24,29 @@ export function Differentiation() {
               <br className="md:hidden" />
               에너지 관리
             </h3>
-            <p className="mt-3 text-background/80">전력측정기 + 분전반 커버 일체형 디스플레이로 구성</p>
+            <p className="mt-3 text-background/80">
+              <span className="max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">전력측정기 + 분전반 커버 일체형 디스플레이</span>
+              <br className="md:hidden" />로 구성
+            </p>
           </article>
 
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
             <Gauge className="size-8 text-orange" aria-hidden />
             <p className="mt-4 text-sm font-bold text-orange">POINT 02 · 에너지 관리</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 정보까지.</h3>
-            <p className="mt-3 text-background/80">전력은 물론, 전기요금과 누진구간까지 한눈에.</p>
+            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 정보까지</h3>
+            <p className="mt-3 text-background/80">전력 · 전기요금 · 누진구간 실시간 확인</p>
             {/* 추후 승인 이미지 voucher-tier-explanation.png 삽입 위치 */}
-            <ul className="mt-5 grid gap-2 text-sm font-semibold sm:grid-cols-3">
-              {["전력 사용량", "누진구간 확인", "에너지 바우처"].map((t) => (
+            <ul className="mt-5 grid grid-cols-2 gap-2 text-sm font-semibold">
+              <li className="col-span-2 text-center [--cta-focus:var(--color-orange)]">
+                <CtaButton compact>
+                  <span className="whitespace-nowrap text-center text-sm leading-[1.6] md:text-base">
+                    우리집 전기요금
+                    <br />
+                    실시간 확인하러 Go !!
+                  </span>
+                </CtaButton>
+              </li>
+              {["누진구간 확인", "에너지 바우처"].map((t) => (
                 <li key={t} className="rounded-xl bg-orange px-3 py-3 text-center text-navy">{t}</li>
               ))}
             </ul>

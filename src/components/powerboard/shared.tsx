@@ -7,12 +7,20 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1080px] px-5 md:px-12 ${className}`}>{children}</div>;
 }
 
-export function CtaButton({ children, variant = "orange" }: { children: ReactNode; variant?: "orange" | "outline" }) {
+export function CtaButton({
+  children,
+  variant = "orange",
+  compact = false,
+}: {
+  children: ReactNode;
+  variant?: "orange" | "outline";
+  compact?: boolean;
+}) {
   const base =
     "inline-flex min-h-12 items-center justify-center rounded-full py-3 text-base font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 md:text-lg";
   const styles =
     variant === "orange"
-      ? "gap-2 bg-orange px-2 text-navy sm:gap-3 sm:px-7 hover:bg-orange/85 focus-visible:outline-[color:var(--cta-focus,var(--color-brand-blue))]"
+      ? `gap-2 bg-orange text-navy hover:bg-orange/85 focus-visible:outline-[color:var(--cta-focus,var(--color-brand-blue))] ${compact ? "px-3" : "px-2 sm:gap-3 sm:px-7"}`
       : "border-2 border-background px-7 text-background hover:bg-background hover:text-navy focus-visible:outline-orange";
   return (
     <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
@@ -20,7 +28,7 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
       {variant === "orange" && (
         <CircleArrowRight
           aria-hidden="true"
-          className="size-[3.4rem] shrink-0 motion-safe:animate-cta-arrow md:size-16"
+          className={`shrink-0 motion-safe:animate-cta-arrow ${compact ? "size-10 md:size-12" : "size-[3.4rem] md:size-16"}`}
         />
       )}
     </a>
