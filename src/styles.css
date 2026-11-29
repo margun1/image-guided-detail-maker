@@ -72,6 +72,7 @@
   /* POWERBOARD IR palette. Orange text is reserved for large type and graphics. */
   --color-navy: oklch(0.22464 0.05045 261.693);
   --color-orange: oklch(0.77444 0.15938 73.075);
+  --color-enerinfra-orange: oklch(0.7815405 0.1609981 73.06764); /* #F5A51B */
   --color-orange-deep: oklch(0.65101 0.17644 47.052);
   --color-cream: oklch(0.96610 0.04001 88.196);
   --color-ink: var(--color-navy);

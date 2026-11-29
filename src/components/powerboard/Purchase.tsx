@@ -107,7 +107,7 @@ export function Purchase() {
             <li>주식회사 에너인프라 공식 홈페이지 바로가기.</li>
           </ul>
           <p className="mt-8 text-[30px] font-extrabold leading-tight md:text-[44px]">
-            에너지가 <span className="text-yellow-300">보이면</span>,
+            에너지가 <span className="text-enerinfra-orange">보이면</span>,
             <br />
             <span className="text-orange">절약이 시작됩니다!</span>
           </p>
