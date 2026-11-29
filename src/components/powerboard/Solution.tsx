@@ -44,7 +44,7 @@ export function Solution() {
     <section id="solution" className="bg-background py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          분전반 커버를 <span className="text-brand-red">바꾸면</span>,
+          분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>,
           <br />
           전기가 보입니다.
         </h2>
@@ -72,9 +72,9 @@ export function Solution() {
             </article>
           ))}
         </div>
-        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-center gap-2 sm:gap-6 md:mt-24">
+        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 md:mt-24">
           <figure>
-            <figcaption className="mb-2 text-center text-sm font-bold text-navy">변경 전</figcaption>
+            <figcaption className="mx-auto mb-3 w-fit rounded-full bg-brand-border px-4 py-1 text-center text-sm font-bold text-navy">변경전</figcaption>
             <div className="overflow-hidden rounded-xl">
               <img
                 src={beforeAfter.url}
@@ -84,9 +84,9 @@ export function Solution() {
               />
             </div>
           </figure>
-          <ArrowRight className="size-6 text-brand-red sm:size-10" aria-hidden="true" />
+          <ArrowRight className="size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
           <figure>
-            <figcaption className="mb-2 text-center text-sm font-bold text-navy">변경 후</figcaption>
+            <figcaption className="mx-auto mb-3 w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-sm font-bold text-navy">변경후</figcaption>
             <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
               <img
                 src="/powerboard-hero.webp"

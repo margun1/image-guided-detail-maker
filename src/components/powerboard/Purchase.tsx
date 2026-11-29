@@ -54,7 +54,7 @@ export function Purchase() {
 
         <div className="mt-16">
           <p className="text-sm font-bold text-navy">02 · 설치 안내</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">분전반 커버를 바꾸면, 전기가 보입니다.</h3>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>, 전기가 보입니다.</h3>
           <p className="mt-3 text-ink">설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.</p>
           <p className="mt-1 text-ink">내부 CT 센서는 등록 전기공사업체 등 전문업체의 설치가 필요합니다.</p>
           {/* install-finished-diagram.jpg 제공 시 비교 이미지 앞에 삽입 */}
