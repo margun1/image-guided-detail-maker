@@ -72,15 +72,15 @@ export function Trust() {
                   {i === 1 && (
                     <div
                       aria-hidden="true"
-                      className="absolute bottom-full left-0 flex items-center gap-1 whitespace-nowrap text-brand-red sm:left-2"
+                      className="absolute -left-4 bottom-full w-0 whitespace-nowrap text-brand-red"
                       style={{ height: `${((BARS[0].value - b.value) / (b.value - MIN)) * 100}%` }}
                     >
-                      <div className="relative h-full w-4 shrink-0">
-                        <span className="absolute inset-y-1.5 left-1/2 -translate-x-1/2 border-l-2 border-current" />
-                        <ChevronUp className="absolute top-0 size-4" />
-                        <ChevronDown className="absolute bottom-0 size-4" />
+                      <div className="absolute inset-y-0 left-0 w-5 -translate-x-1/2">
+                        <span className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-[3px] border-current" />
+                        <ChevronUp className="absolute top-0 size-5" strokeWidth={3.5} />
+                        <ChevronDown className="absolute bottom-0 size-5" strokeWidth={3.5} />
                       </div>
-                      <span className="bg-background px-1 text-xs font-extrabold leading-[1.6] sm:text-sm">{SAVINGS}</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 bg-background px-1 text-base font-black leading-[1.6] sm:text-lg">{SAVINGS}</span>
                     </div>
                   )}
                 </div>
