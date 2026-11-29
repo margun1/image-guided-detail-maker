@@ -80,7 +80,7 @@ export function Trust() {
                         <ChevronUp className="absolute top-0 size-5" strokeWidth={3.5} />
                         <ChevronDown className="absolute bottom-0 size-5" strokeWidth={3.5} />
                       </div>
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 bg-background px-1 text-base font-black leading-[1.6] sm:text-lg">{SAVINGS}</span>
+                      <span className="absolute left-3 top-1/2 w-max max-w-[calc(25cqw-0.125rem)] -translate-y-1/2 break-keep bg-background px-1 text-left text-base leading-[1.6] font-black whitespace-normal sm:text-lg">{SAVINGS}</span>
                     </div>
                   )}
                 </div>
