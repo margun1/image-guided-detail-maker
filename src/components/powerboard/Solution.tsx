@@ -7,7 +7,7 @@ import { Container, FeatureChecklist, Figure } from "./shared";
 const BENEFITS = [
   {
     no: "혜택 01 · 전기요금 관리",
-    title: <>고지서보다 <span className="text-brand-red">먼저 보는</span> 우리집 전기요금</>,
+    title: <>고지서보다 <span className="text-[1.2em] font-black text-brand-red">먼저 보는</span> 우리집 전기요금</>,
     body: [],
     features: ["실시간 전력 사용량", "전기요금 정보", "누진구간 확인"],
     img: family.url,
@@ -60,7 +60,7 @@ export function Solution() {
                   </svg>
                   {b.no}
                 </p>
-                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.65cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4.15cqw)]" : "text-2xl md:text-[28px]"}`}>{b.title}</h3>
+                <h3 className={`mt-2 font-extrabold leading-snug text-navy ${i === 0 ? "max-md:whitespace-nowrap max-md:text-[min(1.5rem,5.35cqw)] md:text-[28px]" : i === 1 ? "text-[min(1.5rem,6.8cqw)] md:whitespace-nowrap md:text-[min(1.75rem,4.15cqw)]" : "text-2xl md:text-[28px]"}`}>{b.title}</h3>
                 {b.body.map((t) => (
                   <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}
