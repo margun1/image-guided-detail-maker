@@ -32,7 +32,7 @@ function Index() {
   return (
     <div className="bg-background text-ink">
       <Header />
-      <main>
+      <main className="max-md:pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <Hero />
         <Empathy />
         <Solution />
@@ -40,9 +40,20 @@ function Index() {
         <Purchase />
         <Trust />
       </main>
-      <footer className="bg-background py-8 text-center">
-        <Wordmark className="text-navy" />
-        <p className="mt-2 text-sm text-ink">주식회사 에너인프라 · SEE IT. SAVE IT.</p>
+      <footer className="border-t border-brand-border bg-background max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:pb-[env(safe-area-inset-bottom)] md:py-8">
+        <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-3 px-5 md:h-auto md:px-12">
+          <div className="text-left">
+            <Wordmark className="block text-sm leading-tight text-navy md:text-base" />
+            <p className="mt-1 text-[0.625rem] leading-tight text-ink sm:text-xs md:text-sm">주식회사 에너인프라 · SEE IT. SAVE IT.</p>
+          </div>
+          <img
+            src="/enerinfra-logo.svg"
+            alt="ENERINFRA 로고"
+            width={2048}
+            height={416}
+            className="h-auto w-20 shrink-0 md:w-28"
+          />
+        </div>
       </footer>
     </div>
   );
