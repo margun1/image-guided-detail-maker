@@ -7,14 +7,19 @@ const BARS = [
   { label: "설치 전", value: 14.8 },
   { label: "설치 후", value: 13.8 },
 ];
+const MIN = 12;
 const MAX = 16;
+
+function barHeight(value: number) {
+  return `${((value - MIN) / (MAX - MIN)) * 100}%`;
+}
 
 export function Trust() {
   return (
     <section id="trust" className="bg-brand-ivory py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          <span className="max-md:block max-md:text-left"><span className="text-enerinfra-orange">보이는</span> 에너지,</span>{" "}
+          <span className="max-md:block max-md:text-left"><span className="text-brand-red">보이는</span> 에너지,</span>{" "}
           <span className="max-md:block max-md:text-right">달라지는 일상.</span>
         </h2>
 
@@ -47,18 +52,20 @@ export function Trust() {
               <span className="text-brand-red">7.1% 감소</span>
             </h3>
             <p className="mt-2 text-center text-ink">하루 평균 14.8kWh → 13.8kWh</p>
-            <div className="relative mt-8 flex h-72 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh, 0부터 시작하는 막대 그래프">
-              <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand-slate" style={{ bottom: `${(BARS[0].value / MAX) * 100}%` }} />
+            <p className="mt-5 text-right text-xs text-brand-slate">세로축 확대 · {MIN}–{MAX}kWh</p>
+            <div className="relative mt-2 flex h-80 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh, 세로축을 12kWh부터 16kWh까지 확대한 막대 그래프">
+              <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand-slate" style={{ bottom: barHeight(BARS[0].value) }} />
               {BARS.map((b, i) => (
                 <div
                   key={b.label}
                   className={`relative flex-1 rounded-t-lg text-center ${i === 0 ? "bg-brand-silver" : "bg-brand-blue"}`}
-                  style={{ height: `${(b.value / MAX) * 100}%` }}
+                  style={{ height: barHeight(b.value) }}
                 >
                   <span className="absolute inset-x-0 bottom-full mx-auto mb-1 w-fit bg-background px-1 text-sm font-bold text-navy">{b.value}kWh</span>
                 </div>
               ))}
-              <span className="absolute bottom-0 right-full mr-1 text-xs text-brand-slate">0</span>
+              <span className="absolute bottom-0 right-full mr-1 text-xs text-brand-slate">{MIN}</span>
+              <span className="absolute right-full top-0 mr-1 text-xs text-brand-slate">{MAX}</span>
             </div>
             <div className="mt-2 flex gap-8 pl-4 text-center text-sm text-ink">
               {BARS.map((b) => <span key={b.label} className="flex-1">{b.label}</span>)}
@@ -73,9 +80,9 @@ export function Trust() {
         <div className="mt-12">
           <p className="text-sm font-bold text-navy">03 · 안전성 · 사후관리</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
-            설치부터 사용까지,
-            <br />
-            안전을 고려한 <span className="text-brand-red">에너지관리</span>
+            설치부터 사용까지,{" "}
+            <br className="md:hidden" />
+            안전을 고려한 <span className="text-brand-red">에너지 관리</span>
           </h3>
           {/* 설치 개념도·CT 원리 도해·시제품 사진 제공 시 이 카드 아래 삽입. 인증서는 취득 확인 후에만 표시 */}
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -94,15 +101,29 @@ export function Trust() {
 
         <div className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" className="text-ink" />
-          <div>
+          <div className="@container min-w-0">
             <p className="text-sm font-bold text-navy">04 · BRAND STORY</p>
-            <Wordmark className="mt-3 block text-2xl text-navy" />
-            <h3 className="mt-3 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">에너지를 데이터로, 관리를 성과로.</h3>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="text-navy">
+                <Wordmark className="block text-2xl" />
+                <p className="text-sm font-semibold">주식회사 에너인프라</p>
+              </div>
+              <img src="/enerinfra-logo.svg" alt="ENERINFRA 로고" width={2048} height={416} className="h-auto w-24 shrink-0 sm:w-28" />
+            </div>
+            <h3 className="mt-3 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
+              에너지를 데이터로,
+              <br />
+              관리를 성과로.
+            </h3>
             <ul className="mt-4 space-y-2 text-ink md:text-lg">
-              <li>에너지 복지에서 탄소중립까지, 주식회사 에너인프라.</li>
+              <li>에너지 복지에서 탄소중립까지 생각하는 주식회사 에너인프라</li>
               <li>우리집의 작은 절약이 모두의 따뜻한 미래로.</li>
               <li>가정에서 학교까지, 함께 만들어가는 탄소중립.</li>
-              <li>사람을 생각하는 기술, 미래를 생각하는 에너지.</li>
+              <li>
+                <span className="whitespace-nowrap text-[min(1.125rem,4.15cqw)]">사람을 생각하는 기술, 미래를 생각하는 에너지</span>
+                <br />
+                주식회사 에너인프라가 함께하겠습니다.
+              </li>
             </ul>
           </div>
         </div>

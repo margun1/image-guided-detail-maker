@@ -73,7 +73,7 @@ export function Solution() {
         </div>
         <div className="mx-auto mt-16 grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 md:mt-24">
           <figure className="row-span-2 grid grid-rows-subgrid">
-            <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-4 py-1 text-center text-sm font-bold text-navy">변경전</figcaption>
+            <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-4 py-1 text-center text-lg font-bold text-navy sm:text-xl">변경전</figcaption>
             <div className="self-center overflow-hidden rounded-xl">
               <img
                 src="/powerboard-before.webp"
@@ -87,7 +87,7 @@ export function Solution() {
           </figure>
           <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
           <figure className="row-span-2 grid grid-rows-subgrid">
-            <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-sm font-bold text-navy">변경후</figcaption>
+            <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-lg font-bold text-navy sm:text-xl">변경후</figcaption>
             <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
               <img
                 src="/powerboard-hero.webp"
