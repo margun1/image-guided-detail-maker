@@ -125,9 +125,9 @@ export function Trust() {
           <div className="@container min-w-0">
             <p className="text-sm font-bold text-navy">04 · BRAND STORY</p>
             <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="text-navy">
-                <Wordmark className="block text-2xl" />
-                <p className="text-sm font-semibold">주식회사 에너인프라</p>
+              <div className="leading-tight text-navy">
+                <Wordmark className="block text-xs sm:text-sm" />
+                <p className="mt-1 break-keep text-base/tight font-semibold sm:text-lg/tight">주식회사 에너인프라</p>
               </div>
               <img src="/enerinfra-logo.svg" alt="ENERINFRA 로고" width={2048} height={416} className="h-auto w-24 shrink-0 sm:w-28" />
             </div>
@@ -138,16 +138,16 @@ export function Trust() {
             </h3>
             <ul className="mt-4 space-y-2 leading-[1.6] text-ink md:text-lg">
               <li>
-                <span className="whitespace-nowrap text-[min(1em,4.55cqw)]">에너지 복지에서 탄소중립까지 생각하는</span>
+                <span className="whitespace-nowrap text-[min(1em,4.55cqw)]"><strong>에너지 복지</strong>에서 <strong>탄소중립</strong>까지 생각하는</span>
                 <br />
-                주식회사 에너인프라
+                <strong>주식회사 에너인프라</strong>
               </li>
-              <li>우리집의 작은 절약이 모두의 따뜻한 미래로.</li>
-              <li>가정에서 학교까지, 함께 만들어가는 탄소중립.</li>
+              <li>우리집의 <strong>작은 절약</strong>이 모두의 따뜻한 미래로.</li>
+              <li>가정에서 학교까지, 함께 만들어가는 <strong>탄소중립</strong>.</li>
               <li>
                 <span className="whitespace-nowrap text-[min(1.125rem,4.15cqw)]">사람을 생각하는 기술, 미래를 생각하는 에너지</span>
                 <br />
-                주식회사 에너인프라가 함께하겠습니다.
+                <strong>주식회사 에너인프라</strong>가 함께하겠습니다.
               </li>
             </ul>
           </div>
