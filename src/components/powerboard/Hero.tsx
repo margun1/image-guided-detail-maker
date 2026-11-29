@@ -24,12 +24,14 @@ export function Hero() {
           />
         </figure>
         {/* 선정 원문(설치·월말 예상 기능 확인 후 공개): POWERBOARD는 지금 쓰는 전력과 이번달 예상요금을 분전반 위에 항상 켜둡니다. 공사없이. 앱없이. */}
-        <p className="mx-auto mt-8 max-w-2xl text-center text-base text-ink md:text-lg">
+        <p className="mx-auto mt-8 max-w-2xl text-center text-base text-ink max-md:-mx-2 md:text-lg">
           <span className="whitespace-nowrap text-[clamp(0.65625rem,3.35vw,1rem)] md:text-lg">
-            <strong className="text-[1.25em] font-black">POWERBOARD</strong>는 지금 쓰는 전력과 전기요금 정보를
+            <strong className="text-[1.25em] font-black">POWERBOARD</strong>는 지금 쓰는{" "}
+            <span className="text-[1.15em]">전력</span>과{" "}
+            <span className="text-[1.15em]">전기요금 정보</span>를
           </span>
           <br />
-          분전반 위에서 확인할 수 있도록 설계했습니다.
+          <span className="underline underline-offset-4">분전반 위에서 확인할 수 있도록 설계</span>했습니다.
         </p>
         <ul className="mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg">
           {["전기 공사 없이", "앱 없이", "항상 켜진 화면"].map((feature) => (
