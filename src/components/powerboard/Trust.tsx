@@ -31,46 +31,58 @@ export function Trust() {
               </div>
             </blockquote>
             <p className="mt-4 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
-            <p className="mt-4 text-xs text-brand-slate">출처: 에너인프라 IR자료(2026.10), 실증 참여 가정 보호자 반응</p>
+            <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-xs text-brand-slate">
+              <span>출처 :</span>
+              <span>에너인프라 IR자료(2026.10),<br />실증 참여 가정 보호자 반응</span>
+            </p>
           </article>
 
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">02 · 에너지 절감 데이터</p>
-            <h3 className="mt-3 whitespace-nowrap text-[min(1.5rem,6.1cqw)] font-extrabold leading-snug text-navy">
-              「첫 실측 3가구,
+            <h3 className="mt-3 whitespace-nowrap text-center text-[min(1.5rem,6.1cqw)] font-extrabold leading-snug text-navy">
+              첫 실측 3가구,
               <br />
               설치 전후 일평균 전력사용량
               <br />
-              <span className="text-brand-red">7.1% 감소</span>」
+              <span className="text-brand-red">7.1% 감소</span>
             </h3>
-            <p className="mt-2 text-ink">하루 평균 14.8kWh에서 13.8kWh로.</p>
-            <div className="mt-6 flex h-48 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh">
+            <p className="mt-2 text-center text-ink">하루 평균 14.8kWh → 13.8kWh</p>
+            <div className="relative mt-8 flex h-72 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh, 0부터 시작하는 막대 그래프">
+              <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand-slate" style={{ bottom: `${(BARS[0].value / MAX) * 100}%` }} />
               {BARS.map((b, i) => (
-                <div key={b.label} className="flex h-full flex-1 flex-col justify-end text-center">
-                  <span className="mb-1 text-sm font-bold text-navy">{b.value}kWh</span>
-                  <div className={`rounded-t-lg ${i === 0 ? "bg-brand-silver" : "bg-brand-blue"}`} style={{ height: `${(b.value / MAX) * 100}%` }} />
+                <div
+                  key={b.label}
+                  className={`relative flex-1 rounded-t-lg text-center ${i === 0 ? "bg-brand-silver" : "bg-brand-blue"}`}
+                  style={{ height: `${(b.value / MAX) * 100}%` }}
+                >
+                  <span className="absolute inset-x-0 bottom-full mx-auto mb-1 w-fit bg-background px-1 text-sm font-bold text-navy">{b.value}kWh</span>
                 </div>
               ))}
+              <span className="absolute bottom-0 right-full mr-1 text-xs text-brand-slate">0</span>
             </div>
             <div className="mt-2 flex gap-8 pl-4 text-center text-sm text-ink">
               {BARS.map((b) => <span key={b.label} className="flex-1">{b.label}</span>)}
             </div>
             <p className="mt-4 text-xs leading-relaxed text-brand-slate">
-              3가구 예비 실측 · 설치 전 8/19~31, 설치 후 9/1~14 · 한전 계량기 측정 · 날씨 보정 전(기온 하강 포함). 제품 단독의 인과 효과나 모든 가정의 동일한 절감을 보장하지 않습니다.
-              <br />출처: 에너인프라 POWERBOARD 데모데이 IR v94, 9쪽
+              3가구 예비 실측 · 설치 전 8/19~31, 설치 후 9/1~14 · 한전 계량기 측정 · 날씨 보정 전(기온 하강 포함).
+              <br />출처: 에너인프라 POWERBOARD 데모데이 IR
             </p>
           </article>
         </div>
 
         <div className="mt-12">
           <p className="text-sm font-bold text-navy">03 · 안전성 · 사후관리</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">설치부터 사용까지, 안전을 고려한 에너지 관리.</h3>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
+            설치부터 사용까지,
+            <br />
+            안전을 고려한 <span className="text-brand-red">에너지관리</span>
+          </h3>
           {/* 설치 개념도·CT 원리 도해·시제품 사진 제공 시 이 카드 아래 삽입. 인증서는 취득 확인 후에만 표시 */}
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {([
               [ShieldCheck, "안전한 에너지 관리를 위해 제품을 검증하고 있습니다."],
-              [Wrench, "제품 설치 및 사후관리 관련 사항은 도입 상담 시 확인해 주세요."],
-              [Headphones, "품질보증 및 A/S 관련 사항은 도입 상담 시 확인해 주세요."],
+              [Wrench, "제품 설치 및 사후관리 관련 사항은 문의 상담 시 확인해 주세요."],
+              [Headphones, "품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요."],
             ] as const).map(([Icon, t]) => (
               <li key={t} className="flex items-start gap-4 rounded-2xl bg-background p-5">
                 <Icon className="mt-1 size-6 shrink-0 text-navy" aria-hidden />
