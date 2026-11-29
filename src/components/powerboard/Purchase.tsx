@@ -84,13 +84,13 @@ export function Purchase() {
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 도입 안내</p>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
-              <li key={s.who} className="flex flex-col overflow-hidden rounded-2xl bg-brand-neutral">
+              <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl bg-brand-neutral">
                 {s.img ? (
-                  <figure>
-                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-auto w-full rounded-t-2xl" />
+                  <figure className="min-h-0 overflow-hidden">
+                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-full w-full object-cover" />
                   </figure>
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center bg-cream">
+                  <div className="flex min-h-0 items-center justify-center bg-cream">
                     <s.Icon className="size-20 text-navy" aria-hidden />
                   </div>
                 )}
