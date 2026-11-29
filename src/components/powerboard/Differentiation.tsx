@@ -2,7 +2,7 @@ import { Gauge, Layers, HandHeart } from "lucide-react";
 import productFront from "@/assets/product-front.jpg.asset.json";
 import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
-import { Container, Figure, STAGED } from "./shared";
+import { Container, Figure } from "./shared";
 
 export function Differentiation() {
   return (
@@ -26,21 +26,20 @@ export function Differentiation() {
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
             <Gauge className="size-8 text-orange" aria-hidden />
             <p className="mt-4 text-sm font-bold text-orange">POINT 02 · 에너지 관리</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 연동까지.</h3>
+            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 정보까지.</h3>
             <p className="mt-3 text-background/80">전력은 물론, 전기요금과 누진구간까지 한눈에.</p>
             {/* 추후 승인 이미지 voucher-tier-explanation.png 삽입 위치 */}
             <ul className="mt-5 grid gap-2 text-sm font-semibold sm:grid-cols-3">
-              {["전력 사용량", "누진구간 확인", "에너지 바우처 연동 조건 별도 안내"].map((t) => (
+              {["전력 사용량", "누진구간 확인", "에너지 바우처"].map((t) => (
                 <li key={t} className="rounded-xl bg-orange px-3 py-3 text-center text-navy">{t}</li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-background/60">연동 이용 조건 별도 안내</p>
           </article>
         </div>
 
         {/* product-screen.jpg 미제공: 제품 정면 원본으로 대체 */}
         <div className="mx-auto mt-10 max-w-xl rounded-2xl bg-background p-4">
-          <Figure src={productFront.url} alt="POWERBOARD 제품 화면 확대" caption="실제 제품 화면 · 화면 수치는 예시입니다." contain className="text-ink" />
+          <Figure src={productFront.url} alt="POWERBOARD 제품 화면 확대" contain className="text-ink" />
         </div>
 
         <article className="mt-16">
@@ -58,7 +57,6 @@ export function Differentiation() {
               <Figure
                 src={child.url}
                 alt="콘센트에 손을 뻗어 플러그를 뽑으려는 아이"
-                caption={STAGED}
                 imgClassName="aspect-square"
               />
               <p className="mt-4 text-lg font-bold">아이부터 어르신까지, 함께 실천하는 에너지 절약.</p>
@@ -67,7 +65,6 @@ export function Differentiation() {
               <Figure
                 src={school.url}
                 alt="교실에서 선생님과 아이들이 에너지 절약을 배우는 모습"
-                caption="학교용 활용 시안 · 화면 수치는 예시입니다."
                 imgClassName="aspect-square"
               />
               <p className="mt-4 text-lg font-bold">가정에서 학교까지, 절약이 일상이 되는 변화.</p>

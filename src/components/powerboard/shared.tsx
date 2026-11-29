@@ -23,7 +23,6 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
 export function Figure({
   src,
   alt,
-  caption,
   eager = false,
   className = "",
   contain = false,
@@ -31,7 +30,6 @@ export function Figure({
 }: {
   src: string;
   alt: string;
-  caption?: string;
   eager?: boolean;
   className?: string;
   contain?: boolean;
@@ -47,12 +45,9 @@ export function Figure({
         decoding="async"
         className={`h-auto w-full rounded-2xl ${contain ? "object-contain" : "object-cover"} ${imgClassName}`}
       />
-      {caption && <figcaption className="mt-2 text-xs opacity-70 md:text-sm">{caption}</figcaption>}
     </figure>
   );
 }
-
-export const STAGED = "연출 이미지 · 화면 수치는 예시입니다.";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   // TODO: 공식 로고 파일(enerinfra-logo.png) 제공 시 이 텍스트 워드마크를 원본 로고 이미지로 교체

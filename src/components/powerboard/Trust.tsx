@@ -1,6 +1,6 @@
-import { ShieldCheck, Wrench, Cpu, Headphones, Quote } from "lucide-react";
+import { ShieldCheck, Wrench, Headphones, Quote } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
-import { Container, Figure, STAGED, Wordmark } from "./shared";
+import { Container, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
 
 const BARS = [
@@ -61,7 +61,6 @@ export function Trust() {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {([
               [ShieldCheck, "안전한 에너지 관리를 위해 제품을 검증하고 있습니다."],
-              [Cpu, "인증 및 특허 정보는 취득 확인 후 안내합니다."],
               [Wrench, "제품 설치 및 사후관리 관련 사항은 도입 상담 시 확인해 주세요."],
               [Headphones, "품질보증 및 A/S 관련 사항은 도입 상담 시 확인해 주세요."],
             ] as const).map(([Icon, t]) => (
@@ -74,7 +73,7 @@ export function Trust() {
         </div>
 
         <div className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" caption={STAGED} className="text-ink" />
+          <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" className="text-ink" />
           <div>
             <p className="text-sm font-bold text-orange-deep">04 · BRAND STORY</p>
             <Wordmark className="mt-3 block text-2xl text-navy" />
