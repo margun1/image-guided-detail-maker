@@ -65,7 +65,7 @@ export function Solution() {
                   <p key={t} className="mt-3 text-ink max-md:whitespace-nowrap max-md:text-[min(1.0625rem,4cqw)] md:text-xl">{t}</p>
                 ))}
                 <div className={`mt-5 ${i === 0 ? "-ml-8" : "max-md:-ml-8"}`}>
-                  <FeatureChecklist items={b.features} stackOnMobile singleRowOnDesktop={i === 0} />
+                  <FeatureChecklist items={b.features} stackOnMobile singleRowOnDesktop={i === 0} leftStackOnDesktop={i === 2} />
                 </div>
               </div>
             </article>

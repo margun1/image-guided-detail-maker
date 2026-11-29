@@ -13,7 +13,7 @@ export function Differentiation() {
           <span className="text-orange">행동을 바꾸는 에너지.</span>
         </h2>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6">
           {/* POINT 01 — exploded-design.png(설계 분해도) 제공 시 아이콘 대신 이미지 삽입 */}
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
             <Layers className="size-8 text-orange" aria-hidden />
@@ -38,15 +38,17 @@ export function Differentiation() {
           </article>
         </div>
 
-        <article className="mt-16">
+        <article className="mt-16 px-6 md:px-8">
           <p className="text-sm font-bold text-orange">POINT 03 · 사용 방식</p>
-          <h3 className="mt-2 text-[clamp(1.125rem,5.6vw,1.375rem)] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이,{" "}<br className="md:hidden" />일상에서 바로 확인하세요.</h3>
+          <h3 className="mt-2 text-[clamp(1rem,5vw,1.375rem)] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이,{" "}<br className="md:hidden" />일상에서 바로 확인하세요.</h3>
         </article>
 
         <div className="mt-16">
-          <HandHeart className="size-8 text-orange" aria-hidden />
-          <p className="mt-4 text-sm font-bold text-orange">POINT 04 · 생활 속 변화</p>
-          <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">아이가 먼저 콘센트를 뽑습니다.</h3>
+          <div className="px-6 md:px-8">
+            <HandHeart className="size-8 text-orange" aria-hidden />
+            <p className="mt-4 text-sm font-bold text-orange">POINT 04 · 생활 속 변화</p>
+            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">아이가 먼저 콘센트를 뽑습니다.</h3>
+          </div>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
               <Figure

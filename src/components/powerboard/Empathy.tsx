@@ -15,10 +15,9 @@ export function Empathy() {
       <Container>
         <h2 className="text-center text-[clamp(1.125rem,6vw,1.75rem)] font-extrabold leading-snug text-navy max-md:whitespace-nowrap md:text-[40px]">
           전기는 매일 쓰는데,{" "}
-          <br className="hidden md:block" />
-          요금은{" "}
-          <br className="md:hidden" />
-          <span className="max-md:text-[1.5em] max-md:text-brand-red">왜</span> 한 달 뒤에 알까요?
+          요금은
+          <br />
+          <span className="text-[1.5em] text-brand-red">왜</span> 한 달 뒤에 알까요?
         </h2>
         {/* 추후 senior-warm-room 외 'senior-hesitation.png'(냉난방을 망설이는 어르신) 제공 시 이 위치에 삽입 */}
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
