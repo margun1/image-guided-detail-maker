@@ -9,7 +9,7 @@ export function Differentiation() {
     <section id="difference" className="bg-navy py-16 text-background md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug md:text-[40px]">
-          단순히 측정하는 에너지가 아닌,
+          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,5.4vw,1.75rem)]">단순히 측정하는 에너지가 아닌,</span>
           <br />
           <span className="text-orange">행동을 바꾸는 에너지.</span>
         </h2>
@@ -19,8 +19,12 @@ export function Differentiation() {
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
             <Layers className="size-8 text-orange" aria-hidden />
             <p className="mt-4 text-sm font-bold text-orange">POINT 01 · 제품 구조</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">분전반 커버 하나에 담은 에너지 관리.</h3>
-            <p className="mt-3 text-background/80">전력 측정기와 분전반 커버 일체형 디스플레이로 구성했습니다.</p>
+            <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">
+              <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,5.5vw,1.375rem)]">분전반 커버 하나에 담은</span>{" "}
+              <br className="md:hidden" />
+              에너지 관리
+            </h3>
+            <p className="mt-3 text-background/80">전력측정기 + 분전반 커버 일체형 디스플레이로 구성</p>
           </article>
 
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">

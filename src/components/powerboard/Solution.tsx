@@ -7,7 +7,7 @@ import { Container, FeatureChecklist, Figure } from "./shared";
 const BENEFITS = [
   {
     no: "혜택 01 · 전기요금 관리",
-    title: "고지서보다 먼저 보는 우리집 전기요금",
+    title: <>고지서보다 <span className="text-brand-red">먼저 보는</span> 우리집 전기요금</>,
     body: [],
     features: ["실시간 전력 사용량", "전기요금 정보", "누진구간 확인"],
     img: family.url,
@@ -22,7 +22,7 @@ const BENEFITS = [
         사용량은 <span className="text-brand-red">똑똑</span>하게 관리하세요!
       </>
     ),
-    body: ["어르신들의 시원한 여름과 따뜻한 겨울을 위한 에너지 관리."],
+    body: ["에너지바우처 사용량과 잔여량을 한 눈에 확인!!"],
     features: ["에너지 바우처"],
     img: senior.url,
     alt: "냉난방을 사용하는 실내에서 에너지 사용량을 관리하는 모습",
@@ -72,9 +72,9 @@ export function Solution() {
           ))}
         </div>
         <div className="mx-auto mt-16 grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 md:mt-24">
-          <figure>
-            <figcaption className="mx-auto mb-3 w-fit rounded-full bg-brand-border px-4 py-1 text-center text-sm font-bold text-navy">변경전</figcaption>
-            <div className="overflow-hidden rounded-xl">
+          <figure className="row-span-2 grid grid-rows-subgrid">
+            <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-4 py-1 text-center text-sm font-bold text-navy">변경전</figcaption>
+            <div className="self-center overflow-hidden rounded-xl">
               <img
                 src="/powerboard-before.webp"
                 alt="기존 분전반 커버"
@@ -85,9 +85,9 @@ export function Solution() {
               />
             </div>
           </figure>
-          <ArrowRight className="size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
-          <figure>
-            <figcaption className="mx-auto mb-3 w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-sm font-bold text-navy">변경후</figcaption>
+          <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
+          <figure className="row-span-2 grid grid-rows-subgrid">
+            <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-4 py-1 text-center text-sm font-bold text-navy">변경후</figcaption>
             <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
               <img
                 src="/powerboard-hero.webp"
