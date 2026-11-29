@@ -1,5 +1,4 @@
 import { ChevronDown, ChevronUp, ShieldCheck, Wrench, Headphones } from "lucide-react";
-import child from "@/assets/child-outlet.png.asset.json";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
 import { Container, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
@@ -43,8 +42,8 @@ export function Trust() {
               <span>에너인프라 IR자료(2026.10),<br />실증 참여 가정 보호자 반응</span>
             </p>
             <Figure
-              src={child.url}
-              alt="POWERBOARD 화면 아래에서 플러그를 뽑는 아이"
+              src="/powerboard-testimonial.webp"
+              alt="POWERBOARD 화면 아래에서 플러그를 뽑은 아이의 연출 이미지"
               contain
               className="mx-auto mt-5 max-w-xs"
             />
