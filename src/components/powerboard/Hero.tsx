@@ -8,7 +8,7 @@ export function Hero() {
         <p className="text-sm font-bold tracking-[0.3em] text-navy">SEE IT. SAVE IT.</p>
         <p className="mt-3 text-2xl font-black text-navy md:text-3xl">POWERBOARD</p>
         <h1 className="mx-auto mt-4 max-w-3xl text-[32px] font-extrabold leading-tight text-navy md:text-[52px]">
-          에너지가 <span className="text-yellow-600">보이면</span>,
+          에너지가 <span className="text-yellow-300">보이면</span>,
           <br />
           <span className="text-orange-deep">절약</span><span className="text-black">이 시작됩니다.</span>
         </h1>
