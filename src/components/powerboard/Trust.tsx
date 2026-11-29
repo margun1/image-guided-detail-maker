@@ -22,10 +22,13 @@ export function Trust() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">01 · 실제 고객 후기 및 행동 변화</p>
-            <blockquote className="mt-4 whitespace-nowrap text-[min(1.5rem,6.5cqw)] font-extrabold leading-snug text-navy">
-              「화면이 <strong className="font-black text-yellow-500">노란색</strong>으로 바뀌면
-              <br />
-              <span className="underline underline-offset-4">아이가 먼저 콘센트를 뽑아요.</span>」
+            <blockquote className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] whitespace-nowrap text-[min(1.5rem,6.5cqw)] font-extrabold leading-snug text-navy">
+              <span>「</span>
+              <div>
+                화면이 <strong className="font-black text-yellow-500">노란색</strong>으로 바뀌면
+                <br />
+                <span className="underline underline-offset-4">아이가 먼저 콘센트를 뽑아요.</span>」
+              </div>
             </blockquote>
             <p className="mt-4 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
             <p className="mt-4 text-xs text-brand-slate">출처: 에너인프라 IR자료(2026.10), 실증 참여 가정 보호자 반응</p>
