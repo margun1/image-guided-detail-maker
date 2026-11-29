@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-aircon-heating.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
-import beforeAfter from "@/assets/before-after-corrected.png.asset.json";
 import { Container, FeatureChecklist, Figure } from "./shared";
 
 const BENEFITS = [
@@ -77,10 +76,12 @@ export function Solution() {
             <figcaption className="mx-auto mb-3 w-fit rounded-full bg-brand-border px-4 py-1 text-center text-sm font-bold text-navy">변경전</figcaption>
             <div className="overflow-hidden rounded-xl">
               <img
-                src={beforeAfter.url}
+                src="/powerboard-before.webp"
                 alt="기존 분전반 커버"
                 loading="lazy"
-                className="block h-auto w-[200%] max-w-none"
+                width={900}
+                height={600}
+                className="block h-auto w-full"
               />
             </div>
           </figure>
