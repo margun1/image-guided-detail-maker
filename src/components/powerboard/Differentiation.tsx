@@ -1,8 +1,10 @@
 import { Gauge, Layers, HandHeart } from "lucide-react";
-import productFront from "@/assets/product-front.jpg.asset.json";
 import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
 import { Container, CtaButton, Figure } from "./shared";
+
+const VOUCHER_URL =
+  "https://www.bokjiro.go.kr/ssis-tbu/loginView.do?tx=20261129223626111_5000000081_2d289452-5af3-4186-961c-4265264180ad&acrValues=2#/";
 
 export function Differentiation() {
   return (
@@ -36,38 +38,32 @@ export function Differentiation() {
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 정보까지</h3>
             <p className="mt-3 text-background/80">전력 · 전기요금 · 누진구간 실시간 확인</p>
             {/* 추후 승인 이미지 voucher-tier-explanation.png 삽입 위치 */}
-            <ul className="mt-5 grid grid-cols-2 gap-2 text-sm font-semibold">
-              <li className="col-span-2 text-center [--cta-focus:var(--color-orange)]">
+            <ul className="mt-5 grid justify-items-center gap-3 [--cta-focus:var(--color-orange)]">
+              <li>
                 <CtaButton compact>
                   <span className="whitespace-nowrap text-center text-sm leading-[1.6] md:text-base">
                     우리집 전기요금
                     <br />
-                    실시간 확인하러 Go !!
+                    실시간 확인하러 가기
                   </span>
                 </CtaButton>
               </li>
-              {["누진구간 확인", "에너지 바우처"].map((t) => (
-                <li key={t} className="rounded-xl bg-orange px-3 py-3 text-center text-navy">{t}</li>
-              ))}
+              <li>
+                <CtaButton compact href={VOUCHER_URL}>에너지 바우처 조회</CtaButton>
+              </li>
             </ul>
           </article>
         </div>
 
-        {/* product-screen.jpg 미제공: 제품 정면 원본으로 대체 */}
-        <div className="mx-auto mt-10 max-w-xl rounded-2xl bg-background p-4">
-          <Figure src={productFront.url} alt="POWERBOARD 제품 화면 확대" contain className="text-ink" />
-        </div>
-
         <article className="mt-16">
           <p className="text-sm font-bold text-orange">POINT 03 · 사용 방식</p>
-          <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이, 일상에서 바로 확인하세요.</h3>
+          <h3 className="mt-2 text-[clamp(1.125rem,5.6vw,1.375rem)] font-extrabold leading-snug md:text-[26px]">앱을 열 필요 없이,{" "}<br className="md:hidden" />일상에서 바로 확인하세요.</h3>
         </article>
 
         <div className="mt-16">
           <HandHeart className="size-8 text-orange" aria-hidden />
           <p className="mt-4 text-sm font-bold text-orange">POINT 04 · 생활 속 변화</p>
           <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">아이가 먼저 콘센트를 뽑습니다.</h3>
-          <p className="mt-2 text-sm text-background/70">실증 9가정의 보호자 반응</p>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
               <Figure
@@ -75,7 +71,7 @@ export function Differentiation() {
                 alt="콘센트에 손을 뻗어 플러그를 뽑으려는 아이"
                 imgClassName="aspect-square"
               />
-              <p className="mt-4 text-lg font-bold">아이부터 어르신까지, 함께 실천하는 에너지 절약.</p>
+              <p className="mt-4 text-lg font-bold">아이부터 어르신까지,{" "}<br className="md:hidden" />함께 실천하는 에너지 절약.</p>
             </div>
             <div>
               <Figure
@@ -83,12 +79,14 @@ export function Differentiation() {
                 alt="교실에서 선생님과 아이들이 에너지 절약을 배우는 모습"
                 imgClassName="aspect-square"
               />
-              <p className="mt-4 text-lg font-bold">가정에서 학교까지, 절약이 일상이 되는 변화.</p>
+              <p className="mt-4 text-lg font-bold">가정에서 학교까지,{" "}<br className="md:hidden" />절약이 일상이 되는 변화.</p>
               <p className="mt-2 text-background/80">학교에서도 선생님과 아이들이 함께 실천하는 탄소중립 에너지 절약을 지향합니다.</p>
             </div>
           </div>
-          <p className="mt-12 flex items-center justify-center gap-2 text-center text-xl font-extrabold text-orange md:text-2xl">
-            우리집에서 시작되는 작은 변화, 모두의 탄소중립.
+          <p className="mt-12 text-center text-[clamp(1rem,5.2vw,1.25rem)] font-extrabold text-orange md:text-2xl">
+            <span className="text-white">우리집에서 시작되는 작은 변화,</span>{" "}
+            <br className="md:hidden" />
+            모두의 탄소중립<span className="hidden md:inline">.</span>
           </p>
         </div>
       </Container>
