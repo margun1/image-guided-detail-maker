@@ -173,7 +173,7 @@
     border-color: var(--color-border);
   }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 116px; }
   body {
     font-family: var(--font-sans);
     line-height: 1.65;

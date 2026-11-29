@@ -14,27 +14,41 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-brand-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between px-5 md:px-12">
-        <a href="#hero" className="flex min-w-0 items-center gap-3 text-navy">
-          <Wordmark className="text-sm" />
-          <span className="truncate text-sm font-semibold text-ink">POWERBOARD</span>
-        </a>
-        <nav className="hidden gap-6 md:flex" aria-label="섹션 이동">
+      <div className="mx-auto max-w-[1080px] px-3 sm:px-5 md:px-12">
+        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+          <a href="#hero" className="flex w-fit min-w-0 flex-col leading-tight text-navy">
+            <Wordmark className="text-[0.625rem] sm:text-sm" />
+            <span className="mt-1 text-[0.625rem] font-semibold sm:text-xs">주식회사 에너인프라</span>
+          </a>
+          <a href="#hero" className="text-center text-sm font-black tracking-wide text-navy sm:text-xl">
+            POWERBOARD
+          </a>
+          <img
+            src="/enerinfra-logo.svg"
+            alt="ENERINFRA 로고"
+            width={2048}
+            height={416}
+            className="h-auto w-full max-w-44 justify-self-end"
+          />
+        </div>
+        <nav className="hidden h-10 items-center justify-center gap-6 md:flex" aria-label="섹션 이동">
           {NAV.map(([h, l]) => (
             <a key={h} href={h} className="text-sm font-medium text-ink hover:text-brand-blue">
               {l}
             </a>
           ))}
         </nav>
-        <button
-          type="button"
-          className="flex size-11 items-center justify-center rounded-md text-navy md:hidden"
-          aria-expanded={open}
-          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="flex justify-end md:hidden">
+          <button
+            type="button"
+            className="flex size-11 items-center justify-center rounded-md text-navy"
+            aria-expanded={open}
+            aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav className="border-t border-brand-border bg-background px-5 pb-3 md:hidden" aria-label="모바일 섹션 이동">
