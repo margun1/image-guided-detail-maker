@@ -1,4 +1,4 @@
-import { ShieldCheck, Wrench, Headphones, Quote } from "lucide-react";
+import { ShieldCheck, Wrench, Headphones } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
 import { Container, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
@@ -14,17 +14,18 @@ export function Trust() {
     <section id="trust" className="bg-brand-ivory py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          <span className="max-md:block max-md:text-left">보이는 에너지,</span>{" "}
+          <span className="max-md:block max-md:text-left"><span className="text-enerinfra-orange">보이는</span> 에너지,</span>{" "}
           <span className="max-md:block max-md:text-right">달라지는 일상.</span>
         </h2>
 
         {/* 01 후기 — ir-testimonial-excerpt.png / validation-nine-homes.png 제공 시 이 카드 옆에 삽입 */}
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+          <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">01 · 실제 고객 후기 및 행동 변화</p>
-            <Quote className="mt-4 size-8 text-orange" aria-hidden />
-            <blockquote className="mt-2 text-xl font-extrabold leading-snug text-navy md:text-2xl">
-              “화면이 노란색으로 바뀌면 아이가 먼저 콘센트를 뽑아요.”
+            <blockquote className="mt-4 whitespace-nowrap text-[min(1.5rem,6.5cqw)] font-extrabold leading-snug text-navy">
+              「화면이 <strong className="font-black text-[color:oklch(0.57_0.116_88)]">노란색</strong>으로 바뀌면
+              <br />
+              <span className="underline underline-offset-4">아이가 먼저 콘센트를 뽑아요.</span>」
             </blockquote>
             <p className="mt-4 text-ink">아이가 있는 실증 9가정에서 확인한 자발적인 절약 행동.</p>
             <p className="mt-1 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
