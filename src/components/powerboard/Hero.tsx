@@ -1,4 +1,4 @@
-import { Container, CtaButton, FeatureChecklist } from "./shared";
+import { CONTACT_URL, Container, CtaButton, FeatureChecklist } from "./shared";
 
 export function Hero() {
   return (
@@ -36,7 +36,7 @@ export function Hero() {
           <FeatureChecklist items={["전기 공사 없이", "앱 없이", "항상 켜진 화면"]} />
         </div>
         <div className="mt-8">
-          <CtaButton>
+          <CtaButton href={CONTACT_URL}>
             <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
               우리집 전기요금 다이어트
               <br />

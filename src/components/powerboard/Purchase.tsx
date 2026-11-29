@@ -4,7 +4,7 @@ import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-warm-room.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
 import { ProductComparison } from "./ProductComparison";
-import { Container, CtaButton, Figure } from "./shared";
+import { CONTACT_URL, Container, CtaButton, Figure } from "./shared";
 
 const SPECS = [
   ["외형", "175 × 140 × 26 mm"],
@@ -124,7 +124,7 @@ export function Purchase() {
             <span className="text-orange">절약</span><span className="text-white">이 시작됩니다!</span>
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <CtaButton>
+            <CtaButton href={CONTACT_URL}>
               <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
                 우리집 전기요금 다이어트
                 <br />

@@ -76,9 +76,9 @@ export function Differentiation() {
           <div className="mt-5 text-center [--cta-focus:var(--color-orange)]">
             <CtaButton compact>
               <span className="whitespace-nowrap text-center text-sm leading-[1.6] md:text-base">
-                우리집 전기요금
+                POWERBOARD
                 <br />
-                실시간 확인하러 가기
+                설치방법 보러가기
               </span>
             </CtaButton>
           </div>

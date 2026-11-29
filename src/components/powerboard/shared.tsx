@@ -2,6 +2,7 @@ import { Check, CircleArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export const CTA_URL = "https://enerinfra.github.io/?lang=ko";
+export const CONTACT_URL = "https://enerinfra.github.io/contact.html?lang=ko";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1080px] px-5 md:px-12 ${className}`}>{children}</div>;
