@@ -23,19 +23,22 @@ export function Trust() {
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">01 · 실제 고객 후기 및 행동 변화</p>
             <blockquote className="mt-4 whitespace-nowrap text-[min(1.5rem,6.5cqw)] font-extrabold leading-snug text-navy">
-              「화면이 <strong className="font-black text-[color:oklch(0.57_0.116_88)]">노란색</strong>으로 바뀌면
+              「화면이 <strong className="font-black text-yellow-500">노란색</strong>으로 바뀌면
               <br />
               <span className="underline underline-offset-4">아이가 먼저 콘센트를 뽑아요.</span>」
             </blockquote>
-            <p className="mt-4 text-ink">아이가 있는 실증 9가정에서 확인한 자발적인 절약 행동.</p>
-            <p className="mt-1 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
+            <p className="mt-4 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
             <p className="mt-4 text-xs text-brand-slate">출처: 에너인프라 IR자료(2026.10), 실증 참여 가정 보호자 반응</p>
           </article>
 
-          <article className="rounded-2xl bg-background p-6 shadow-sm md:p-8">
+          <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
             <p className="text-sm font-bold text-navy">02 · 에너지 절감 데이터</p>
-            <h3 className="mt-3 text-xl font-extrabold leading-snug text-navy md:text-2xl">
-              첫 실측 3가구, 설치 전후 일평균 전력사용량 <span className="text-orange-deep">7.1% 감소</span>.
+            <h3 className="mt-3 whitespace-nowrap text-[min(1.5rem,6.1cqw)] font-extrabold leading-snug text-navy">
+              「첫 실측 3가구,
+              <br />
+              설치 전후 일평균 전력사용량
+              <br />
+              <span className="text-brand-red">7.1% 감소</span>」
             </h3>
             <p className="mt-2 text-ink">하루 평균 14.8kWh에서 13.8kWh로.</p>
             <div className="mt-6 flex h-48 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label="일평균 전력사용량: 설치 전 14.8kWh, 설치 후 13.8kWh">
