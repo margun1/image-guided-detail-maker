@@ -1,3 +1,4 @@
+import { CircleArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export const CTA_URL = "https://enerinfra.github.io/?lang=ko";
@@ -17,9 +18,9 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
     <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
       {children}
       {variant === "orange" && (
-        <span
+        <CircleArrowRight
           aria-hidden="true"
-          className="size-2.5 shrink-0 rounded-full bg-navy motion-safe:group-hover/cta:animate-cta-dot motion-safe:group-focus-visible/cta:animate-cta-dot"
+          className="size-5 shrink-0 motion-safe:group-hover/cta:animate-cta-arrow motion-safe:group-focus-visible/cta:animate-cta-arrow"
         />
       )}
     </a>

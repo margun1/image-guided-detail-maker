@@ -30,9 +30,9 @@
  */
 
 @theme inline {
-  --animate-cta-dot: cta-dot 850ms ease-in-out infinite alternate;
+  --animate-cta-arrow: cta-arrow 850ms ease-in-out infinite alternate;
 
-  @keyframes cta-dot {
+  @keyframes cta-arrow {
     from { transform: translateX(0); }
     to { transform: translateX(8px); }
   }
