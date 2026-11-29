@@ -29,7 +29,7 @@ export function Purchase() {
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
           우리 가족을 위한
           <br />
-          스마트한 에너지 관리의 시작.
+          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,6vw,1.75rem)]">스마트한 에너지 관리의 시작.</span>
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
@@ -55,7 +55,7 @@ export function Purchase() {
                         ))}
                       </span>
                     </th>
-                    <td className="py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg">{v}</td>
+                    <td className={`py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg ${k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : ""}`}>{v}</td>
                   </tr>
                 ))}
               </tbody>
@@ -65,7 +65,11 @@ export function Purchase() {
 
         <div className="mt-16">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">02 · 설치 안내</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>, 전기가 보입니다.</h3>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
+            분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>,{" "}
+            <br className="md:hidden" />
+            전기가 보입니다.
+          </h3>
           <p className="mt-3 text-ink">설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.</p>
           <ProductComparison className="mt-6" />
         </div>
