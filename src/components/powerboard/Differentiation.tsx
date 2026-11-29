@@ -3,9 +3,6 @@ import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
 import { Container, CtaButton, Figure } from "./shared";
 
-const VOUCHER_URL =
-  "https://www.bokjiro.go.kr/ssis-tbu/loginView.do?tx=20261129223626111_5000000081_2d289452-5af3-4186-961c-4265264180ad&acrValues=2#/";
-
 export function Differentiation() {
   return (
     <section id="difference" className="bg-navy py-16 text-background md:py-24">
@@ -38,20 +35,6 @@ export function Differentiation() {
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">사용량부터 전기요금 정보, 에너지 바우처 정보까지</h3>
             <p className="mt-3 text-background/80">전력 · 전기요금 · 누진구간 실시간 확인</p>
             {/* 추후 승인 이미지 voucher-tier-explanation.png 삽입 위치 */}
-            <ul className="mt-5 grid justify-items-center gap-3 [--cta-focus:var(--color-orange)]">
-              <li>
-                <CtaButton compact>
-                  <span className="whitespace-nowrap text-center text-sm leading-[1.6] md:text-base">
-                    우리집 전기요금
-                    <br />
-                    실시간 확인하러 가기
-                  </span>
-                </CtaButton>
-              </li>
-              <li>
-                <CtaButton compact href={VOUCHER_URL}>에너지 바우처 조회</CtaButton>
-              </li>
-            </ul>
           </article>
         </div>
 
@@ -88,6 +71,15 @@ export function Differentiation() {
             <br className="md:hidden" />
             모두의 탄소중립<span className="hidden md:inline">.</span>
           </p>
+          <div className="mt-5 text-center [--cta-focus:var(--color-orange)]">
+            <CtaButton compact>
+              <span className="whitespace-nowrap text-center text-sm leading-[1.6] md:text-base">
+                우리집 전기요금
+                <br />
+                실시간 확인하러 가기
+              </span>
+            </CtaButton>
+          </div>
         </div>
       </Container>
     </section>
