@@ -29,19 +29,19 @@ export function CtaButton({ children, variant = "orange" }: { children: ReactNod
 
 export function FeatureChecklist({
   items,
-  align = "center",
+  mobileAlign = "center",
 }: {
   items: readonly string[];
-  align?: "center" | "start";
+  mobileAlign?: "center" | "start";
 }) {
-  const leftAligned = align === "start";
+  const leftAlignedOnMobile = mobileAlign === "start";
   return (
-    <ul className={`flex w-fit flex-wrap gap-x-5 gap-y-3 rounded-lg bg-brand-neutral py-3 text-base font-bold text-navy md:text-lg ${
-      leftAligned ? "-ml-8 max-w-[calc(100%+2rem)] flex-col pl-8 pr-4" : "mx-auto max-w-full justify-center px-4"
+    <ul className={`mx-auto flex w-fit max-w-full flex-wrap justify-center gap-x-5 gap-y-3 rounded-lg bg-brand-neutral px-4 py-3 text-base font-bold text-navy md:text-lg ${
+      leftAlignedOnMobile ? "max-md:-ml-8 max-md:mr-0 max-md:max-w-[calc(100%+2rem)] max-md:flex-col max-md:pl-8" : ""
     }`}>
       {items.map((feature) => (
         <li key={feature} className="relative flex items-center gap-2 break-keep text-left">
-          <span className={`grid size-5 shrink-0 place-items-center rounded-full bg-orange ${leftAligned ? "absolute -left-7 top-1" : ""}`} aria-hidden="true">
+          <span className={`grid size-5 shrink-0 place-items-center rounded-full bg-orange ${leftAlignedOnMobile ? "max-md:absolute max-md:-left-7 max-md:top-1" : ""}`} aria-hidden="true">
             <Check className="size-3.5" />
           </span>
           {feature}
