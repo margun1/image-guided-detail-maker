@@ -15,18 +15,29 @@ const SEGMENTS = [
 ];
 
 export function Purchase() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="purchase" className="bg-background pt-16 md:pt-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
           {t("우리 가족을 위한")}
           <br />
-          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,6vw,1.75rem)]">{t("스마트한 에너지 관리의 시작.")}</span>
+          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,5.5vw,1.75rem)]">
+            {t("스마트한")}{" "}
+            <span className="text-[1.2em] font-black text-brand-red">{t("에너지 관리")}</span>{t("의 시작.")}
+          </span>
         </h2>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
+            <a
+              href={CONTACT_URL.replace("lang=ko", `lang=${language}`)}
+              className="inline-flex min-h-11 max-w-[52%] shrink-0 items-center justify-center rounded-full bg-enerinfra-orange px-3 py-2 text-center text-xs font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue motion-safe:animate-recruitment-blink hover:animate-none sm:px-4 sm:text-sm"
+            >
+              {t("시범설치가구 상시모집 중")}
+            </a>
+          </div>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
               <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl bg-brand-neutral md:grid-rows-[minmax(0,1fr)_auto]">

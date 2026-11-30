@@ -30,6 +30,12 @@
  */
 
 @theme inline {
+  --animate-recruitment-blink: recruitment-blink 1.8s ease-in-out infinite;
+
+  @keyframes recruitment-blink {
+    50% { opacity: 0.68; }
+  }
+
   --animate-cta-arrow: cta-arrow 850ms ease-in-out infinite alternate;
 
   @keyframes cta-arrow {
