@@ -37,16 +37,16 @@ export function Trust() {
               </div>
             </blockquote>
             <p className="mt-4 text-ink">아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.</p>
-            <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-xs text-brand-slate">
-              <span>출처 :</span>
-              <span>에너인프라 IR자료(2026.10),<br />실증 참여 가정 보호자 반응</span>
-            </p>
             <Figure
               src="/powerboard-testimonial.webp"
               alt="POWERBOARD 화면 아래에서 플러그를 뽑은 아이의 연출 이미지"
               contain
               className="mx-auto mt-5 max-w-xs"
             />
+            <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-xs text-brand-slate">
+              <span>출처 :</span>
+              <span>에너인프라 IR자료(2026.10),<br />실증 참여 가정 보호자 반응</span>
+            </p>
           </article>
 
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
