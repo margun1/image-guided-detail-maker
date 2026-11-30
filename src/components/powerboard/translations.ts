@@ -136,7 +136,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "CT 클램프를 회로 전선에 끼웁니다. 전선은 그대로입니다.": ["CT clamps go around the circuit wires. The wires stay intact.", "CTクランプを回路の電線に挟みます。電線はそのままです。"],
   "POWERBOARD를 끼웁니다": ["Fit POWERBOARD", "POWERBOARDをはめる"],
   "같은 자리에 장착하면 화면이 켜집니다.": ["Mount it in the same place and the display turns on.", "同じ位置に装着すると画面が点灯します。"],
-  "03 · 사후관리": ["03 · After-sales support","03 · アフターサポート"],
+  "03 · 설치방법": ["03 · Installation guide","03 · 取り付け方法"],
   "설치부터 사용까지 정말 간단합니다 !!": ["From installation to everyday use, it’s really simple!","設置から使用まで、とても簡単です！"],
   "품질보증·A/S": ["Warranty and service","保証・修理"],
   "품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.": ["Contact us for warranty and service details.","保証・修理の詳細はお問い合わせください。"],

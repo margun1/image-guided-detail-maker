@@ -82,7 +82,7 @@ export function Differentiation() {
         </div>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("03 · 사후관리")}</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("03 · 설치방법")}</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">{t("설치부터 사용까지 정말 간단합니다 !!")}</h3>
           <div className="mt-8 rounded-2xl bg-background px-4 py-8 sm:px-6 md:px-8 md:py-12">
             <div className="mx-auto max-w-2xl text-center">
