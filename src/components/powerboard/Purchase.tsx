@@ -15,7 +15,7 @@ const SEGMENTS = [
 ];
 
 export function Purchase() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   return (
     <section id="purchase" className="bg-background pt-16 md:pt-24">
       <Container>
@@ -30,7 +30,18 @@ export function Purchase() {
 
         <div className="mt-16">
           <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
+            <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">
+              {language === "ko" && (
+                <span className="block whitespace-nowrap md:hidden">
+                  04 · 고객별
+                  <br />
+                  문의안내
+                </span>
+              )}
+              <span className={language === "ko" ? "hidden md:inline" : undefined}>
+                {t("04 · 고객별 문의 안내")}
+              </span>
+            </p>
             <a
               href={CONTACT_URL}
               target="_blank"
