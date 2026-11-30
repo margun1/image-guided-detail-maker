@@ -12,6 +12,12 @@ const MIN = 12;
 const MAX = 16;
 const SAVINGS = "7.1% 감소";
 
+const USAGE_STATES = [
+  { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", color: "border-emerald-700" },
+  { label: "노란색 · 주의", description: "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.", color: "border-yellow-500" },
+  { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", color: "border-brand-red" },
+] as const;
+
 function barHeight(value: number) {
   return `${((value - MIN) / (MAX - MIN)) * 100}%`;
 }
@@ -39,12 +45,30 @@ export function Trust() {
               </div>
             </blockquote>
             <p className="mt-4 text-ink">{t("아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.")}</p>
-            <Figure
-              src="/powerboard-testimonial.webp"
-              alt={t("POWERBOARD 화면 아래에서 플러그를 뽑은 아이의 연출 이미지")}
-              contain
-              className="mx-auto mt-5 max-w-xs"
-            />
+            <dl className="mt-5 grid gap-2">
+              {USAGE_STATES.map(({ label, description, color }) => (
+                <div key={label} className={`rounded-lg border-l-4 bg-brand-neutral px-3 py-2 ${color}`}>
+                  <dt className="text-sm font-bold text-navy">{t(label)}</dt>
+                  <dd className="mt-1 text-xs text-ink">{t(description)}</dd>
+                </div>
+              ))}
+            </dl>
+            <figure className="mx-auto mt-5 max-w-xs">
+              <video
+                aria-label={t("제품의 초록색 스마일이 노란색으로 바뀌고, 플러그를 뽑은 아이가 나오는 연출 영상")}
+                className="block aspect-[4/5] w-full rounded-2xl bg-navy"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/powerboard-testimonial.webp"
+                width={640}
+                height={800}
+              >
+                <source src="/powerboard-testimonial.mp4" type="video/mp4" />
+                {t("이 브라우저에서는 영상을 재생할 수 없습니다.")}
+              </video>
+              <figcaption className="mt-2 text-center text-xs text-brand-slate">{t("제품 사용 연출 영상")}</figcaption>
+            </figure>
             <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-xs text-brand-slate">
               <span>{t("출처 :")}</span>
               <span>{t("에너인프라 IR자료(2026.10),")}<br />{t("실증 참여 가정 보호자 반응")}</span>
