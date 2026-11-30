@@ -48,6 +48,7 @@ export function Differentiation() {
             <HandHeart className="size-8 text-orange" aria-hidden />
             <p className="mt-4 text-sm font-bold text-orange">POINT 04 · 생활 속 변화</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">아이가 먼저 콘센트를 뽑습니다.</h3>
+            <p className="mt-3 text-background/80">실증가구 15가구 중 9가구에서 스마일이 노란색으로 뜨면 아이가 먼저 콘센트를 뽑는다는 의견을 주셨습니다.</p>
           </div>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div className="flex flex-col">
