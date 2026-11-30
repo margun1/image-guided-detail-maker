@@ -1,5 +1,5 @@
 import { useLanguage } from "./language";
-import { ChevronDown, ChevronUp, ShieldCheck, Wrench, Headphones } from "lucide-react";
+import { ChevronDown, ChevronUp, Frown, Headphones, Meh, ShieldCheck, Smile, Wrench } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
 import { CONTACT_URL, Container, CtaButton, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
@@ -13,9 +13,9 @@ const MAX = 16;
 const SAVINGS = "7.1% 감소";
 
 const USAGE_STATES = [
-  { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", color: "border-emerald-700" },
-  { label: "노란색 · 주의", description: "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.", color: "border-yellow-500" },
-  { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", color: "border-brand-red" },
+  { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", color: "border-emerald-700", Icon: Smile, iconColor: "text-emerald-700" },
+  { label: "노란색 · 주의", description: "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.", color: "border-yellow-500", Icon: Meh, iconColor: "text-yellow-600" },
+  { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", color: "border-brand-red", Icon: Frown, iconColor: "text-brand-red" },
 ] as const;
 
 function barHeight(value: number) {
@@ -46,9 +46,12 @@ export function Trust() {
             </blockquote>
             <p className="mt-4 text-ink">{t("아이의 작은 행동에서 시작되는 우리 가족의 에너지 절약.")}</p>
             <dl className="mt-5 grid gap-2">
-              {USAGE_STATES.map(({ label, description, color }) => (
+              {USAGE_STATES.map(({ label, description, color, Icon, iconColor }) => (
                 <div key={label} className={`rounded-lg border-l-4 bg-brand-neutral px-3 py-2 ${color}`}>
-                  <dt className="text-sm font-bold text-navy">{t(label)}</dt>
+                  <dt className="flex items-center gap-2 text-sm font-bold text-navy">
+                    {t(label)}
+                    <Icon className={`size-5 shrink-0 ${iconColor}`} aria-hidden="true" />
+                  </dt>
                   <dd className="mt-1 text-xs text-ink">{t(description)}</dd>
                 </div>
               ))}
