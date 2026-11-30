@@ -66,7 +66,7 @@ export function Solution() {
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
           <span className="hand-drawn-underline">
             {t("분전반 커버를 바꾸는데")}{" "}
-            <span className="hand-drawn-circle inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
+            <span className="hand-drawn-circle inline-block text-[1.4em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
           </span>
         </h2>
         <div className="mt-14 space-y-16 md:space-y-24">
