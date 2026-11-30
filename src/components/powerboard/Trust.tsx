@@ -13,9 +13,9 @@ const MAX = 16;
 const SAVINGS = "7.1% 감소";
 
 const USAGE_STATES = [
-  { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", Icon: Smile, iconColors: "bg-emerald-100 text-emerald-700" },
-  { label: "노란색 · 주의", description: "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.", Icon: Meh, iconColors: "bg-yellow-100 text-yellow-700" },
-  { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", Icon: Frown, iconColors: "bg-brand-red/15 text-brand-red" },
+  { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", Icon: Smile, iconColors: "bg-emerald-200 text-emerald-800" },
+  { label: "노란색 · 주의", description: "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.", Icon: Meh, iconColors: "bg-yellow-200 text-yellow-800" },
+  { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", Icon: Frown, iconColors: "bg-brand-red/25 text-brand-red" },
 ] as const;
 
 function barHeight(value: number) {
