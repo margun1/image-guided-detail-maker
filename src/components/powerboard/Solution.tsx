@@ -104,9 +104,9 @@ export function Solution() {
         </div>
 
         <div className="mx-auto mt-16 max-w-3xl md:mt-24">
-          <table aria-describedby="comparison-rating-note" className="w-full table-fixed text-left text-sm sm:text-base">
+          <table className="w-full table-fixed text-left text-sm sm:text-base">
             <caption className="mb-4 text-center text-xl font-extrabold text-navy md:text-2xl">
-              {t("○비교기능")}
+              {t("◆ 비교기능")}
             </caption>
             <thead className="bg-brand-neutral text-navy">
               <tr>
@@ -130,9 +130,6 @@ export function Solution() {
               ))}
             </tbody>
           </table>
-          <p id="comparison-rating-note" className="mt-3 text-xs leading-relaxed text-brand-slate">
-            {t("별점은 가정에서 정보를 확인하기 쉬운 정도를 보여주는 비교 예시입니다. 한전의 조회 기능은 계량기와 서비스 조건에 따라 달라지며, 에너지바우처는 한전ON 직접 조회 여부 미확인 상태입니다. 파워보드의 에너지바우처 별점은 연동이 제공되는 경우를 기준으로 합니다.")}
-          </p>
         </div>
       </Container>
     </section>
