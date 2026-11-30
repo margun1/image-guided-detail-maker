@@ -7,14 +7,14 @@ export function ProductComparison({ className = "" }: { className?: string }) {
     <div className={`mx-auto grid max-w-3xl grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-start gap-2 sm:gap-6 ${className}`}>
       <figure className="row-span-2 grid grid-rows-subgrid">
         <figcaption className="mx-auto w-fit rounded-full bg-brand-border px-1 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">{t("변경 전")}</figcaption>
-        <div className="self-center overflow-hidden rounded-xl">
+        <div className="relative aspect-[728/472] self-center overflow-hidden rounded-xl">
           <img
             src="/powerboard-before.webp"
             alt={t("기존 분전반 커버")}
             loading="lazy"
             width={900}
             height={600}
-            className="block h-auto w-full"
+            className="absolute -left-[11.8%] -top-[14.2%] h-auto w-[123.6%] max-w-none"
           />
         </div>
       </figure>

@@ -124,6 +124,8 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "POWERBOARD 제품 정면": ["Front view of POWERBOARD","POWERBOARDの正面"],
   "02 · 설치 안내": ["02 · Installation guide","02 · 設置案内"],
   "설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.": ["Contact us in advance to confirm compatibility and sensor installation requirements.","設置可否とセンサーの設置条件は事前にご相談ください。"],
+  "설치 방법": ["Installation guide", "設置方法"],
+  "우리집 설치 문의하러가기": ["Ask about installation at home", "自宅への設置を問い合わせる"],
   "커버 하나 바꾸는 시간이면 됩니다.": ["It takes as long as changing a cover.", "カバーを一枚替える時間で済みます。"],
   "전선을 자르지 않습니다. 기존 분전반의 커버를 떼고, 센서를 물리고, POWERBOARD를 끼웁니다.": ["No wires are cut. Remove the existing panel cover, attach the sensors, and fit POWERBOARD in its place.", "電線は切りません。既存の分電盤カバーを外し、センサーを取り付け、POWERBOARDをはめ込みます。"],
   "커버를 뗍니다": ["Remove the cover", "カバーを外す"],

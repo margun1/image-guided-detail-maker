@@ -1,6 +1,6 @@
 import { useLanguage } from "./language";
 import { CroppedProductPhoto, ProductComparison } from "./ProductComparison";
-import { Container } from "./shared";
+import { CONTACT_URL, Container, CtaButton } from "./shared";
 
 const SPECS = [
   ["외형", "가로 17.5cm × 세로 14cm × 두께 2.6cm"],
@@ -88,7 +88,7 @@ export function Differentiation() {
             <div className="mx-auto max-w-2xl text-center">
               <p className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-bold tracking-wider text-navy">
                 <span className="size-1.5 rounded-full bg-orange" aria-hidden="true" />
-                INSTALLATION
+                {t("설치 방법")}
               </p>
               <h4 className="mt-4 text-2xl font-extrabold leading-tight text-navy md:text-4xl">
                 {t("커버 하나 바꾸는 시간이면 됩니다.")}
@@ -118,6 +118,11 @@ export function Differentiation() {
                 </li>
               ))}
             </ol>
+            <div className="mt-8 text-center">
+              <CtaButton href={CONTACT_URL} compact>
+                {t("우리집 설치 문의하러가기")}
+              </CtaButton>
+            </div>
           </div>
         </div>
       </Container>
