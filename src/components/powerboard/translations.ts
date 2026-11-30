@@ -176,7 +176,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "원": ["KRW", "ウォン"],
   "우리집 지난달 월 전기요금을 입력해보세요": ["Enter your household’s electricity bill from last month", "先月のご家庭の電気料金を入力してください"],
   "전기요금은 원 단위로 입력해 주세요. 입력한 요금에 7.1%를 적용해 계산합니다.": ["Enter your bill in Korean won. The calculator applies a 7.1% reduction to the amount entered.", "電気料金を韓国ウォンで入力してください。入力額に7.1％の削減率を適用して計算します。"],
-  "이번 달 우리집 예상 절감액은 {savings}이고, 절감 후 예상 전기요금은 {bill}입니다.": ["Your estimated savings this month are {savings}, and your estimated bill after savings is {bill}.", "今月のご家庭の推定削減額は{savings}で、削減後の推定電気料金は{bill}です。"],
+  "이번 달 우리집 예상 절감액은 {savings}원이고, 절감 후 예상 전기요금은 {bill}원입니다.": ["Your estimated savings this month are {savings} KRW, and your estimated bill after savings is {bill} KRW.", "今月のご家庭の推定削減額は{savings}ウォンで、削減後の推定電気料金は{bill}ウォンです。"],
   "금액을 입력하면 이번 달 예상 절감액과 절감 후 예상 전기요금이 표시됩니다.": ["Enter an amount to see this month’s estimated savings and bill after savings.", "金額を入力すると、今月の推定削減額と削減後の推定電気料金が表示されます。"],
   "계산기 숫자판": ["Calculator keypad", "電卓の数字キー"],
   "전체 지우기": ["Clear all", "すべて消去"],

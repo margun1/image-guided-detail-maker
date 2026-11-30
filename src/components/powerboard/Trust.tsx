@@ -11,6 +11,10 @@ const USAGE_STATES = [
   { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", Icon: Frown, iconColors: "bg-brand-red/25 text-brand-red" },
 ] as const;
 
+function groupDigits(digits: string) {
+  return digits.replace(/\B(?=(?:[0-9]{3})+(?![0-9]))/g, ",");
+}
+
 function BillSavingsCalculator() {
   const { language, t } = useLanguage();
   const inputId = useId();
@@ -19,17 +23,16 @@ function BillSavingsCalculator() {
   const isValid = /^(?:[0-9]{1,12}|[0-9]{1,3}(?:,[0-9]{3}){1,3})$/.test(amount);
   const bill = isValid ? Number(amount.replaceAll(",", "")) : null;
   const savings = bill === null ? null : Math.round((bill * 71) / 1000);
-  const won = new Intl.NumberFormat(language, {
-    style: "currency",
-    currency: "KRW",
-    maximumFractionDigits: 0,
-  });
+  const number = new Intl.NumberFormat(language);
+  const [beforeSavings, beforeBill, afterBill] = t(
+    "이번 달 우리집 예상 절감액은 {savings}원이고, 절감 후 예상 전기요금은 {bill}원입니다.",
+  ).split(/\{savings\}|\{bill\}/);
 
   function appendDigit(digit: string) {
     setBillInput((current) => {
       const digits = current.trim().replaceAll(",", "");
       const next = /^[0-9]{0,12}$/.test(digits) ? digits + digit : digit;
-      return next.length <= 12 ? next : current;
+      return next.length <= 12 ? groupDigits(next) : current;
     });
   }
 
@@ -61,9 +64,11 @@ function BillSavingsCalculator() {
       <div aria-live="polite" aria-atomic="true" className="mt-4 rounded-xl border border-brand-border bg-background p-4 font-semibold leading-relaxed text-navy">
         {bill !== null && savings !== null ? (
           <p>
-            {t("이번 달 우리집 예상 절감액은 {savings}이고, 절감 후 예상 전기요금은 {bill}입니다.")
-              .replace("{savings}", won.format(savings))
-              .replace("{bill}", won.format(bill - savings))}
+            {beforeSavings}
+            <strong className="text-brand-red">{number.format(savings)}</strong>
+            {beforeBill}
+            <strong className="text-brand-red">{number.format(bill - savings)}</strong>
+            {afterBill}
           </p>
         ) : (
           <p>
@@ -86,7 +91,7 @@ function BillSavingsCalculator() {
             className={`min-h-11 rounded-xl border-b-2 border-black/15 text-lg font-bold text-navy shadow-sm hover:brightness-95 focus-visible:outline-2 focus-visible:outline-navy active:translate-y-px ${["bg-sky-100", "bg-violet-100", "bg-amber-50"][index % 3]}`}
             onClick={() => {
               if (key === "AC") setBillInput("");
-              else if (key === "⌫") setBillInput((current) => current.trim().replaceAll(",", "").slice(0, -1));
+              else if (key === "⌫") setBillInput((current) => groupDigits(current.trim().replaceAll(",", "").slice(0, -1)));
               else appendDigit(key);
             }}
           >
