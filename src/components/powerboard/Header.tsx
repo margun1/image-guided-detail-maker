@@ -5,11 +5,12 @@ import { Check, Menu, X } from "lucide-react";
 import { Wordmark } from "./shared";
 
 const NAV = [
-  ["#empathy", "고민"],
-  ["#solution", "해결"],
-  ["#difference", "차별점"],
-  ["#purchase", "도입 안내"],
-  ["#trust", "신뢰"],
+  ["#empathy", "에너지 고민"],
+  ["#solution", "핵심 혜택"],
+  ["#difference", "제품 특징"],
+  ["#purchase", "문의상담"],
+  ["#trust", "실증 및 성과"],
+  ["#faq", "FAQ"],
 ] as const;
 
 export function Header() {
@@ -50,7 +51,7 @@ export function Header() {
             className="h-auto w-full max-w-44 justify-self-end"
           />
         </div>
-        <nav className="hidden h-10 items-center justify-center gap-6 md:flex" aria-label={t("섹션 이동")}>
+        <nav className="hidden h-10 items-center justify-center gap-4 md:flex lg:gap-6" aria-label={t("섹션 이동")}>
           {NAV.map(([h, l]) => (
             <a key={h} href={h} className="text-sm font-medium text-ink hover:text-brand-blue">
               {t(l)}

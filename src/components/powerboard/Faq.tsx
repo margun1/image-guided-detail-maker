@@ -30,7 +30,7 @@ export function Faq() {
     });
 
   return (
-    <div className="mt-16">
+    <div id="faq" className="mt-16">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">05 · FAQ</p>

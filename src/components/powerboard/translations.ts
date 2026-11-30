@@ -1,10 +1,10 @@
 // English and Japanese copy, keyed by the original Korean text.
 export const translations: Readonly<Record<string, readonly [string, string]>> = {
-  "고민": ["Concerns","お悩み"],
-  "해결": ["Solutions","解決策"],
-  "차별점": ["Features","特長"],
-  "도입 안내": ["Adoption guide","導入案内"],
-  "신뢰": ["Results","導入実績"],
+  "에너지 고민": ["Energy concerns", "エネルギーのお悩み"],
+  "핵심 혜택": ["Key benefits", "主なメリット"],
+  "제품 특징": ["Product features", "製品の特長"],
+  "문의상담": ["Inquiries", "お問い合わせ"],
+  "실증 및 성과": ["Trial results", "実証と成果"],
   "주식회사 에너인프라": ["EnerInfra Inc.","エナーインフラ株式会社"],
   "ENERINFRA 로고": ["ENERINFRA logo","ENERINFRAのロゴ"],
   "섹션 이동": ["Section navigation","セクションナビゲーション"],
