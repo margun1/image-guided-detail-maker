@@ -60,7 +60,7 @@ export function Trust() {
             </dl>
             <figure className="mx-auto mt-5 max-w-xs">
               <video
-                aria-label={t("제품의 초록색 스마일이 노란색으로 바뀌고, 플러그를 뽑은 아이가 나오는 연출 영상")}
+                aria-label={t("표시선이 초록 구간에서 노랑 구간으로 이동하고 스마일이 노란색으로 바뀐 뒤, 플러그를 뽑은 아이가 나오는 연출 영상")}
                 className="block aspect-[4/5] w-full rounded-2xl bg-navy"
                 controls
                 playsInline
