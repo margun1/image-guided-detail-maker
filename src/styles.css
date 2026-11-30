@@ -203,3 +203,15 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+.hand-drawn-circle {
+  position: relative;
+}
+
+.hand-drawn-circle::after {
+  position: absolute;
+  inset: -0.55em -0.36em -0.15em;
+  background: url("/powerboard-hand-circle.svg") center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
