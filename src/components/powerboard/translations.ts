@@ -234,7 +234,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "주식회사 에너인프라 · SEE IT. SAVE IT.": ["EnerInfra Inc. · SEE IT. SAVE IT.","エナーインフラ株式会社 · SEE IT. SAVE IT."],
   "전력사용량 그래프 설명": ["Average daily electricity use: 14.8 kWh before installation, 13.8 kWh after, 7.1% lower. Vertical axis zoomed to 12–16 kWh.","1日平均電力使用量：設置前14.8kWh、設置後13.8kWh、7.1％減少。縦軸は12～16kWhを拡大表示。"],
   "언어 선택": ["Choose a language","言語を選択"],
-  "◆ 비교기능": ["◆ Feature comparison", "◆ 機能比較"],
+  "◆ 비교기능 ◆": ["◆ Feature comparison ◆", "◆ 機能比較 ◆"],
   "비교기능": ["Feature", "比較項目"],
   "한전·한전ON": ["KEPCO / KEPCO ON", "韓国電力・韓電ON"],
   "파워보드": ["POWERBOARD", "POWERBOARD"],

@@ -106,7 +106,7 @@ export function Solution() {
         <div className="mx-auto mt-16 max-w-3xl md:mt-24">
           <table className="w-full table-fixed text-left text-sm sm:text-base">
             <caption className="mb-4 text-center text-xl font-extrabold text-navy md:text-2xl">
-              {t("◆ 비교기능")}
+              {t("◆ 비교기능 ◆")}
             </caption>
             <thead className="bg-brand-neutral text-navy">
               <tr>
