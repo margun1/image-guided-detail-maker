@@ -30,18 +30,23 @@ function BillSavingsCalculator() {
       <label htmlFor={inputId} className="block font-bold text-navy">
         {t("우리집 지난달 월 전기요금을 입력해보세요")}
       </label>
-      <input
-        id={inputId}
-        type="text"
-        inputMode="numeric"
-        autoComplete="off"
-        placeholder="100,000"
-        aria-invalid={amount !== "" && !isValid}
-        aria-describedby={`${inputId}-hint`}
-        className="mt-2 w-full rounded-lg border border-brand-border bg-background px-3 py-3 text-base text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
-        value={billInput}
-        onChange={(event) => setBillInput(event.target.value)}
-      />
+      <div className="relative mt-3">
+        <input
+          id={inputId}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder={t("금액 입력")}
+          aria-invalid={amount !== "" && !isValid}
+          aria-describedby={`${inputId}-hint`}
+          className="w-full rounded-lg border-2 border-brand-slate bg-background py-3 pr-16 pl-3 text-lg font-semibold text-ink placeholder:font-normal placeholder:text-brand-slate focus:border-brand-blue focus-visible:outline-2 focus-visible:outline-brand-blue"
+          value={billInput}
+          onChange={(event) => setBillInput(event.target.value)}
+        />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-semibold text-navy">
+          {t("원")}
+        </span>
+      </div>
       <p id={`${inputId}-hint`} className="mt-2 text-sm text-brand-slate">
         {t("전기요금은 원 단위로 입력해 주세요. 입력한 요금에 7.1%를 적용해 계산합니다.")}
       </p>
@@ -118,10 +123,6 @@ export function Trust() {
               </video>
               <figcaption className="mt-2 text-center text-xs text-brand-slate">{t("제품 사용 연출 영상")}</figcaption>
             </figure>
-            <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-1 text-xs text-brand-slate">
-              <span>{t("출처 :")}</span>
-              <span>{t("에너인프라 IR자료(2026.10),")}<br />{t("실증 참여 가정 보호자 반응")}</span>
-            </p>
           </article>
 
           <article className="@container rounded-2xl bg-background p-6 shadow-sm md:p-8">
@@ -135,10 +136,6 @@ export function Trust() {
             </h3>
             <p className="mt-2 text-center text-ink">{t("하루 평균 14.8kWh → 13.8kWh")}</p>
             <BillSavingsCalculator />
-            <p className="mt-4 text-xs leading-relaxed text-brand-slate">
-              {t("3가구 예비 실측 · 설치 전 8/19~31, 설치 후 9/1~14 · 한전 계량기 측정 · 날씨 보정 전(기온 하강 포함).")}
-              <br />{t("출처: 에너인프라 POWERBOARD 데모데이 IR")}
-            </p>
           </article>
         </div>
 
