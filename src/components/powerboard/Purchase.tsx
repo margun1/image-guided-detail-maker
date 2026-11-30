@@ -33,6 +33,8 @@ export function Purchase() {
             <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
             <a
               href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-11 max-w-[52%] shrink-0 items-center justify-center gap-2 rounded-full bg-enerinfra-orange py-2 pr-4 pl-3 text-center text-xs font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue motion-safe:animate-recruitment-blink hover:animate-none sm:px-4 sm:text-sm"
             >
               <span>{t("시범설치가구 상시모집 중")}</span>
