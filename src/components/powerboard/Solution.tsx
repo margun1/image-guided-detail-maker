@@ -111,8 +111,8 @@ export function Solution() {
             <thead className="bg-brand-neutral text-navy">
               <tr>
                 <th scope="col" className="w-1/2 px-3 py-3 text-center">{t("비교기능")}</th>
-                <th scope="col" className="px-1 py-3 text-left">{t("한전·한전ON")}</th>
-                <th scope="col" className="px-1 py-3 text-left">{t("파워보드")}</th>
+                <th scope="col" className="border-l border-brand-border px-1 py-3 text-center">{t("한전·한전ON")}</th>
+                <th scope="col" className="border-l border-brand-border px-1 py-3 text-center">{t("파워보드")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-border border-b border-brand-border">
@@ -120,7 +120,7 @@ export function Solution() {
                 <tr key={feature}>
                   <th scope="row" className="break-keep px-3 py-3 text-left font-semibold text-ink">{t(feature)}</th>
                   {[kepco, 5].map((score, column) => (
-                    <td key={column} className="px-1 py-3 text-center text-xs whitespace-nowrap sm:text-lg">
+                    <td key={column} className="border-l border-brand-border px-1 py-3 text-center text-xs whitespace-nowrap sm:text-lg">
                       <span className="sr-only">{score} / 5</span>
                       <span aria-hidden="true" className="text-orange-deep">{"★".repeat(score)}</span>
                       <span aria-hidden="true" className="text-brand-slate">{"☆".repeat(5 - score)}</span>
