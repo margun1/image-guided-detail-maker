@@ -14,7 +14,7 @@ const SPECS = [
 export function Differentiation() {
   const { t, language } = useLanguage();
   return (
-    <section id="difference" className="bg-background">
+    <section id="difference" className="bg-brand-ivory pb-16 md:pb-24">
       <div className="bg-navy py-16 text-background md:py-24">
         <Container>
           <h2 className="text-center text-[28px] font-extrabold leading-snug md:text-[40px]">
@@ -22,28 +22,24 @@ export function Differentiation() {
             <br />
             <span className="text-orange">{t("행동을 바꾸는 에너지.")}</span>
           </h2>
-
-          <div className="mt-14 grid gap-6">
-            {/* POINT 01 — exploded-design.png(설계 분해도) 제공 시 아이콘 대신 이미지 삽입 */}
-            <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
-              <Layers className="size-8 text-orange" aria-hidden />
-              <p className="mt-4 text-sm font-bold text-orange">{t("POINT 01 · 상품 정보")}</p>
-              <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">
-                <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,5.5vw,1.375rem)]">{t("분전반 커버 하나에 담은")}</span>{" "}
-                <br className="md:hidden" />
-                {t("에너지 관리")}
-              </h3>
-              <p className="mt-3 text-background/80">
-                <span className="underline underline-offset-4 max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</span>
-                <br className="md:hidden" />{t("로 구성")}
-              </p>
-              <ProductComparison className="mt-6 max-md:-mx-4" />
-            </article>
-          </div>
         </Container>
       </div>
       <Container>
-        <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
+        {/* POINT 01 — exploded-design.png(설계 분해도) 제공 시 아이콘 대신 이미지 삽입 */}
+        <article className="pt-8 text-navy md:pt-12">
+          <Layers className="size-8 text-orange" aria-hidden />
+          <p className="mt-4 text-sm font-bold text-navy">{t("POINT 01 · 상품 정보")}</p>
+          <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">
+            <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,5.5vw,1.375rem)]">{t("분전반 커버 하나에 담은")}</span>{" "}
+            <br className="md:hidden" />
+            {t("에너지 관리")}
+          </h3>
+          <p className="mt-3 text-ink">
+            <span className="underline underline-offset-4 max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</span>
+            <br className="md:hidden" />{t("로 구성")}
+          </p>
+        </article>
+        <div className="mt-8 grid items-start gap-8 md:grid-cols-2 md:gap-12">
           <div className="@container min-w-0">
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("01 · 상품 정보")}</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
