@@ -4,6 +4,15 @@ import family from "@/assets/family-energy.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
 import { Container, FeatureChecklist, Figure } from "./shared";
 
+const COMPARISON_FEATURES = [
+  ["지금 쓰는 전력 확인", 3],
+  ["전기기기를 켜고 끌 때 사용량 변화 확인", 2],
+  ["누진 구간을 한눈에 확인", 3],
+  ["앱을 열지 않고 집 안에서 바로 확인", 2],
+  ["설치·이용 시작", 3],
+  ["에너지바우처 사용액·잔액 확인", 2],
+] as const;
+
 function getBenefits(t: Translate) {
   return [
     {
@@ -92,6 +101,38 @@ export function Solution() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mx-auto mt-16 max-w-3xl md:mt-24">
+          <table aria-describedby="comparison-rating-note" className="w-full table-fixed text-left text-sm sm:text-base">
+            <caption className="mb-4 text-center text-xl font-extrabold text-navy md:text-2xl">
+              {t("○비교기능")}
+            </caption>
+            <thead className="bg-brand-neutral text-navy">
+              <tr>
+                <th scope="col" className="w-1/2 px-3 py-3 text-center">{t("비교기능")}</th>
+                <th scope="col" className="px-1 py-3 text-left">{t("한전·한전ON")}</th>
+                <th scope="col" className="px-1 py-3 text-left">{t("파워보드")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-brand-border border-b border-brand-border">
+              {COMPARISON_FEATURES.map(([feature, kepco]) => (
+                <tr key={feature}>
+                  <th scope="row" className="break-keep px-3 py-3 text-left font-semibold text-ink">{t(feature)}</th>
+                  {[kepco, 5].map((score, column) => (
+                    <td key={column} className="px-1 py-3 text-center text-xs whitespace-nowrap sm:text-lg">
+                      <span className="sr-only">{score} / 5</span>
+                      <span aria-hidden="true" className="text-orange-deep">{"★".repeat(score)}</span>
+                      <span aria-hidden="true" className="text-brand-slate">{"☆".repeat(5 - score)}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p id="comparison-rating-note" className="mt-3 text-xs leading-relaxed text-brand-slate">
+            {t("별점은 가정에서 정보를 확인하기 쉬운 정도를 보여주는 비교 예시입니다. 한전의 조회 기능은 계량기와 서비스 조건에 따라 달라지며, 에너지바우처는 한전ON 직접 조회 여부 미확인 상태입니다. 파워보드의 에너지바우처 별점은 연동이 제공되는 경우를 기준으로 합니다.")}
+          </p>
         </div>
       </Container>
     </section>
