@@ -118,7 +118,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "교실에서 에너지 절약을 배우는 모습": ["Students learning about energy conservation","教室で省エネを学ぶ子どもたち"],
   "우리 가족을 위한": ["For your family,","家族のために、"],
   "스마트한 에너지 관리의 시작.": ["start managing energy smarter.","スマートなエネルギー管理を始めましょう。"],
-  "상품정보": ["Product information", "製品情報"],
+  "01 · 상품정보": ["01 · Product information", "01 · 製品情報"],
   "스마트폰 앱은 선택,": ["The smartphone app is optional.","スマートフォンアプリは任意です。"],
   "기본기능은 제품에서 바로.": ["Use core features on the display.","基本機能は製品の画面で使えます。"],
   "개발 시제품 사양": ["Prototype specifications","開発試作品の仕様"],

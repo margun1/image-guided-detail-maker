@@ -21,17 +21,23 @@ export function ProductComparison({ className = "" }: { className?: string }) {
       <ArrowRight className="col-start-2 row-start-2 size-6 self-center text-brand-red sm:size-10" aria-hidden="true" />
       <figure className="row-span-2 grid grid-rows-subgrid">
         <figcaption className="mx-auto w-fit rounded-full bg-enerinfra-orange px-1 py-1 text-center text-2xl whitespace-nowrap sm:px-4 font-bold leading-[1.6] text-navy md:text-[28px]">{t("변경 후")}</figcaption>
-        <div className="relative aspect-[594/450] overflow-hidden rounded-xl">
-          <img
-            src="/powerboard-hero.webp"
-            alt={t("POWERBOARD로 교체한 분전반 커버")}
-            width={1360}
-            height={1156}
-            loading="lazy"
-            className="absolute -left-[5.3%] -top-[14.5%] h-auto w-[113.2%] max-w-none"
-          />
-        </div>
+        <CroppedProductPhoto alt={t("POWERBOARD로 교체한 분전반 커버")} />
       </figure>
+    </div>
+  );
+}
+
+export function CroppedProductPhoto({ alt, className = "" }: { alt: string; className?: string }) {
+  return (
+    <div className={`relative aspect-[594/450] overflow-hidden rounded-xl ${className}`}>
+      <img
+        src="/powerboard-hero.webp"
+        alt={alt}
+        width={1360}
+        height={1156}
+        loading="lazy"
+        className="absolute -left-[5.3%] -top-[14.5%] h-auto w-[113.2%] max-w-none"
+      />
     </div>
   );
 }
