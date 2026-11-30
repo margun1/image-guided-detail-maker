@@ -35,7 +35,7 @@ export function Purchase() {
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <div>
+          <div className="@container min-w-0">
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("01 · 상품 정보")}</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
               {t("스마트폰 앱은 선택,")}
@@ -43,12 +43,12 @@ export function Purchase() {
               {t("기본기능은 제품에서 바로.")}
             </h3>
             <p className="mt-3 font-bold text-ink">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</p>
-            <table className="mt-6 w-full text-left text-base">
+            <table className="mt-6 w-full table-fixed text-left text-base">
               <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">{t("개발 시제품 사양")}</caption>
               <tbody className="divide-y divide-brand-border border-y border-brand-border">
                 {SPECS.map(([k, v, description]) => (
                   <tr key={k}>
-                    <th scope="row" className="w-0 border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
+                    <th scope="row" className="w-[6.0625rem] border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
                       <span className="sr-only">{t(k)}</span>
                       <span aria-hidden="true" className={language === "ko" ? "flex w-[5em] justify-between" : "block"}>
                         {language === "ko" ? [...k.replaceAll(" ", "")].map((character, index) => (
@@ -57,7 +57,13 @@ export function Purchase() {
                       </span>
                     </th>
                     <td className="py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg">
-                      <span className={k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : undefined}>{t(v)}</span>
+                      <span className={
+                        k === "외형" && language === "ko"
+                          ? "whitespace-nowrap text-[clamp(0.475rem,calc((100cqw-7.25rem)/20),1.125rem)]"
+                          : k === "기판"
+                            ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]"
+                            : undefined
+                      }>{t(v)}</span>
                       {description && (
                         <span className="mt-1 block text-sm font-normal text-brand-slate">({t(description)})</span>
                       )}
