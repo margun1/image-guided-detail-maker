@@ -8,11 +8,11 @@ import { ProductComparison } from "./ProductComparison";
 import { CONTACT_URL, Container, CtaButton, Figure } from "./shared";
 
 const SPECS = [
-  ["외형", "175 × 140 × 26 mm"],
-  ["디스플레이", "4.3인치 TFT LCD / 480 × 272"],
-  ["프로세서", "ESP32-S3"],
-  ["전류 센서", "집게형 CT SCT-013"],
-  ["기판", "자체 설계 2층 기판 120 × 74 mm"],
+  ["외형", "가로 17.5cm × 세로 14cm × 두께 2.6cm"],
+  ["디스플레이", "4.3인치 TFT LCD / 480 × 272", "대각선 약 11cm의 컬러 화면"],
+  ["프로세서", "ESP32-S3", "전력 데이터를 처리하고 화면을 제어하는 칩"],
+  ["전류 센서", "집게형 CT SCT-013", "전선에 집게처럼 끼워 흐르는 전류를 측정하는 센서"],
+  ["기판", "자체 설계 2층 기판 120 × 74 mm", "제품 내부의 전자부품과 회로를 연결하는 판"],
 ] as const;
 
 const SEGMENTS = [
@@ -46,7 +46,7 @@ export function Purchase() {
             <table className="mt-6 w-full text-left text-base">
               <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">{t("개발 시제품 사양")}</caption>
               <tbody className="divide-y divide-brand-border border-y border-brand-border">
-                {SPECS.map(([k, v]) => (
+                {SPECS.map(([k, v, description]) => (
                   <tr key={k}>
                     <th scope="row" className="w-0 border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
                       <span className="sr-only">{t(k)}</span>
@@ -56,7 +56,12 @@ export function Purchase() {
                         )) : t(k)}
                       </span>
                     </th>
-                    <td className={`py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg ${k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : ""}`}>{t(v)}</td>
+                    <td className="py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg">
+                      <span className={k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : undefined}>{t(v)}</span>
+                      {description && (
+                        <span className="mt-1 block text-sm font-normal text-brand-slate">({t(description)})</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
