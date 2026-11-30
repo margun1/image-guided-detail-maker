@@ -158,7 +158,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "현재 속도로 쓰면 다음 누진 구간에 가까워집니다.": ["At this rate, you are approaching the next pricing tier.", "今のペースでは、次の料金区分に近づきます。"],
   "빨간색 · 초과": ["Red · Higher tier", "赤 · 超過"],
   "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.": ["You have entered the next pricing tier, where the unit rate is higher.", "次の料金区分に入り、適用される単価が上がります。"],
-  "표시선이 초록 구간에서 노랑 구간으로 이동하고 스마일이 노란색으로 바뀐 뒤, 아이가 꽂혀 있던 플러그를 뽑는 연출 영상": ["Illustrative video: the indicator moves from green to yellow, the face turns yellow, and a child reaches for and removes a plug from the wall outlet.", "使用イメージ映像：指標が緑から黄色に移り、顔マークが黄色に変わったあと、子どもが差し込まれていたプラグを抜きます。"],
+  "표시선이 초록 구간에서 노랑 구간으로 이동하고 스마일이 노란색으로 바뀐 뒤, 플러그를 뽑은 아이가 나오는 연출 영상": ["Illustrative video: the indicator moves from green to yellow, the face turns yellow, and a child is shown holding an unplugged cord.", "使用イメージ映像：指標が緑から黄色の区間へ移動し、顔マークが黄色に変わったあと、プラグを抜いた子どもが映ります。"],
   "이 브라우저에서는 영상을 재생할 수 없습니다.": ["This browser cannot play the video.", "このブラウザーでは動画を再生できません。"],
   "제품 사용 연출 영상": ["Illustrative product video", "製品の使用イメージ映像"],
   "출처 :": ["Source:","出典："],
