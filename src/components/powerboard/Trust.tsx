@@ -1,16 +1,9 @@
+import { useId, useState } from "react";
 import { useLanguage } from "./language";
-import { ChevronDown, ChevronUp, Frown, Headphones, Meh, ShieldCheck, Smile, Wrench } from "lucide-react";
+import { Frown, Headphones, Meh, ShieldCheck, Smile, Wrench } from "lucide-react";
 import entry2 from "@/assets/entryway-02.webp.asset.json";
 import { CONTACT_URL, Container, CtaButton, Figure, Wordmark } from "./shared";
 import { Faq } from "./Faq";
-
-const BARS = [
-  { label: "설치 전", value: 14.8 },
-  { label: "설치 후", value: 13.8 },
-] as const;
-const MIN = 12;
-const MAX = 16;
-const SAVINGS = "7.1% 감소";
 
 const USAGE_STATES = [
   { label: "초록색 · 여유", description: "현재 사용 추세라면 이번 달 누진 구간 안입니다.", Icon: Smile, iconColors: "bg-emerald-200 text-emerald-800" },
@@ -18,8 +11,59 @@ const USAGE_STATES = [
   { label: "빨간색 · 초과", description: "다음 누진 구간에 들어섰습니다. 적용 단가가 올라갑니다.", Icon: Frown, iconColors: "bg-brand-red/25 text-brand-red" },
 ] as const;
 
-function barHeight(value: number) {
-  return `${((value - MIN) / (MAX - MIN)) * 100}%`;
+function BillSavingsCalculator() {
+  const { language, t } = useLanguage();
+  const inputId = useId();
+  const [billInput, setBillInput] = useState("");
+  const amount = billInput.trim();
+  const isValid = /^(?:[0-9]{1,12}|[0-9]{1,3}(?:,[0-9]{3}){1,3})$/.test(amount);
+  const bill = isValid ? Number(amount.replaceAll(",", "")) : null;
+  const savings = bill === null ? null : Math.round((bill * 71) / 1000);
+  const won = new Intl.NumberFormat(language, {
+    style: "currency",
+    currency: "KRW",
+    maximumFractionDigits: 0,
+  });
+
+  return (
+    <div className="mt-6 rounded-xl bg-brand-neutral p-4 sm:p-5">
+      <label htmlFor={inputId} className="block font-bold text-navy">
+        {t("우리집 지난달 월 전기요금을 입력해보세요")}
+      </label>
+      <input
+        id={inputId}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder="100,000"
+        aria-invalid={amount !== "" && !isValid}
+        aria-describedby={`${inputId}-hint`}
+        className="mt-2 w-full rounded-lg border border-brand-border bg-background px-3 py-3 text-base text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
+        value={billInput}
+        onChange={(event) => setBillInput(event.target.value)}
+      />
+      <p id={`${inputId}-hint`} className="mt-2 text-sm text-brand-slate">
+        {t("전기요금은 원 단위로 입력해 주세요. 입력한 요금에 7.1%를 적용해 계산합니다.")}
+      </p>
+      <div aria-live="polite" aria-atomic="true">
+        {bill !== null && savings !== null && (
+          <dl className="mt-4 grid gap-3 border-t border-brand-border pt-4">
+            <div>
+              <dt className="text-sm font-semibold text-navy">{t("예상 절감액")}</dt>
+              <dd className="break-all text-lg font-bold text-brand-blue">{won.format(savings)}</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-navy">{t("절감 후 예상 전기요금")}</dt>
+              <dd className="break-all text-2xl font-extrabold text-brand-red">{won.format(bill - savings)}</dd>
+            </div>
+          </dl>
+        )}
+        {amount !== "" && !isValid && (
+          <p className="mt-2 text-sm text-brand-red">{t("전기요금을 12자리 이하의 숫자로 입력해 주세요.")}</p>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function Trust() {
@@ -87,41 +131,10 @@ export function Trust() {
               <br />
               {t("설치 전후 일평균 전력사용량")}
               <br />
-              <span className="text-brand-red">{t(SAVINGS)}</span>
+              <span className="text-brand-red">{t("7.1% 감소")}</span>
             </h3>
             <p className="mt-2 text-center text-ink">{t("하루 평균 14.8kWh → 13.8kWh")}</p>
-            <p className="mt-5 text-right text-xs text-brand-slate">{t("세로축 확대 ·")}{" "}{MIN}–{MAX}kWh</p>
-            <div className="relative mt-2 flex h-80 items-end gap-8 border-b border-l border-brand-border pl-4" role="img" aria-label={t("전력사용량 그래프 설명")}>
-              <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-brand-slate" style={{ bottom: barHeight(BARS[0].value) }} />
-              {BARS.map((b, i) => (
-                <div
-                  key={b.label}
-                  className={`relative flex flex-1 items-center justify-center rounded-t-lg text-center ${i === 0 ? "bg-brand-silver text-navy" : "bg-brand-blue text-white"}`}
-                  style={{ height: barHeight(b.value) }}
-                >
-                  <span className="text-lg font-bold leading-[1.6]">{b.value}kWh</span>
-                  {i === 1 && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-full left-1/2 w-0 whitespace-nowrap text-brand-red"
-                      style={{ height: `${((BARS[0].value - b.value) / (b.value - MIN)) * 100}%` }}
-                    >
-                      <div className="absolute inset-y-0 left-0 w-5 -translate-x-1/2">
-                        <span className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-[3px] border-current" />
-                        <ChevronUp className="absolute top-0 size-5" strokeWidth={3.5} />
-                        <ChevronDown className="absolute bottom-0 size-5" strokeWidth={3.5} />
-                      </div>
-                      <span className="absolute left-3 top-1/2 w-max max-w-[calc(25cqw-0.125rem)] -translate-y-1/2 break-keep bg-background px-1 text-left text-base leading-[1.6] font-black whitespace-normal sm:text-lg">{t(SAVINGS)}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-              <span className="absolute bottom-0 right-full mr-1 text-xs text-brand-slate">{MIN}</span>
-              <span className="absolute right-full top-0 mr-1 text-xs text-brand-slate">{MAX}</span>
-            </div>
-            <div className="mt-2 flex gap-8 pl-4 text-center text-sm text-ink">
-              {BARS.map((b) => <span key={b.label} className="flex-1">{t(b.label)}</span>)}
-            </div>
+            <BillSavingsCalculator />
             <p className="mt-4 text-xs leading-relaxed text-brand-slate">
               {t("3가구 예비 실측 · 설치 전 8/19~31, 설치 후 9/1~14 · 한전 계량기 측정 · 날씨 보정 전(기온 하강 포함).")}
               <br />{t("출처: 에너인프라 POWERBOARD 데모데이 IR")}
