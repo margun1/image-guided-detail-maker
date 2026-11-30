@@ -25,6 +25,14 @@ function BillSavingsCalculator() {
     maximumFractionDigits: 0,
   });
 
+  function appendDigit(digit: string) {
+    setBillInput((current) => {
+      const digits = current.trim().replaceAll(",", "");
+      const next = /^[0-9]{0,12}$/.test(digits) ? digits + digit : digit;
+      return next.length <= 12 ? next : current;
+    });
+  }
+
   return (
     <div className="mt-6 rounded-xl bg-brand-neutral p-4 sm:p-5">
       <label htmlFor={inputId} className="block font-bold text-navy">
@@ -50,22 +58,41 @@ function BillSavingsCalculator() {
       <p id={`${inputId}-hint`} className="mt-2 text-sm text-brand-slate">
         {t("전기요금은 원 단위로 입력해 주세요. 입력한 요금에 7.1%를 적용해 계산합니다.")}
       </p>
-      <div aria-live="polite" aria-atomic="true">
-        {bill !== null && savings !== null && (
-          <dl className="mt-4 grid gap-3 border-t border-brand-border pt-4">
-            <div>
-              <dt className="text-sm font-semibold text-navy">{t("예상 절감액")}</dt>
-              <dd className="break-all text-lg font-bold text-brand-blue">{won.format(savings)}</dd>
-            </div>
-            <div>
-              <dt className="text-sm font-semibold text-navy">{t("절감 후 예상 전기요금")}</dt>
-              <dd className="break-all text-2xl font-extrabold text-brand-red">{won.format(bill - savings)}</dd>
-            </div>
-          </dl>
+      <div aria-live="polite" aria-atomic="true" className="mt-4 rounded-xl border border-brand-border bg-background p-4 font-semibold leading-relaxed text-navy">
+        {bill !== null && savings !== null ? (
+          <p>
+            {t("이번 달 우리집 예상 절감액은 {savings}이고, 절감 후 예상 전기요금은 {bill}입니다.")
+              .replace("{savings}", won.format(savings))
+              .replace("{bill}", won.format(bill - savings))}
+          </p>
+        ) : (
+          <p>
+            {amount === ""
+              ? t("금액을 입력하면 이번 달 예상 절감액과 절감 후 예상 전기요금이 표시됩니다.")
+              : t("전기요금을 12자리 이하의 숫자로 입력해 주세요.")}
+          </p>
         )}
-        {amount !== "" && !isValid && (
-          <p className="mt-2 text-sm text-brand-red">{t("전기요금을 12자리 이하의 숫자로 입력해 주세요.")}</p>
-        )}
+      </div>
+      <div
+        role="group"
+        aria-label={t("계산기 숫자판")}
+        className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-pink-200 bg-pink-100 p-3 shadow-sm"
+      >
+        {["7", "8", "9", "4", "5", "6", "1", "2", "3", "AC", "0", "⌫"].map((key, index) => (
+          <button
+            key={key}
+            type="button"
+            aria-label={key === "AC" ? t("전체 지우기") : key === "⌫" ? t("마지막 자리 지우기") : undefined}
+            className={`min-h-11 rounded-xl border-b-2 border-black/15 text-lg font-bold text-navy shadow-sm hover:brightness-95 focus-visible:outline-2 focus-visible:outline-navy active:translate-y-px ${["bg-sky-100", "bg-violet-100", "bg-amber-50"][index % 3]}`}
+            onClick={() => {
+              if (key === "AC") setBillInput("");
+              else if (key === "⌫") setBillInput((current) => current.trim().replaceAll(",", "").slice(0, -1));
+              else appendDigit(key);
+            }}
+          >
+            {key}
+          </button>
+        ))}
       </div>
     </div>
   );
