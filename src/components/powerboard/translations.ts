@@ -70,7 +70,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "전기가 보입니다.": ["See your electricity usage.","電気の使用状況が見えるようになります。"],
   "단순히 측정하는 에너지가 아닌,": ["More than energy measurement,","単にエネルギーを測るだけでなく、"],
   "행동을 바꾸는 에너지.": ["it changes everyday habits.","日々の行動を変えるエネルギー。"],
-  "POINT 01 · 제품 구조": ["POINT 01 · Product design","POINT 01 · 製品構成"],
+  "POINT 01 · 상품 정보": ["POINT 01 · Product information", "POINT 01 · 製品情報"],
   "분전반 커버 하나에 담은": ["One electrical panel cover","ひとつの分電盤カバーで"],
   "에너지 관리": ["energy management","エネルギー管理"],
   "전력측정기 + 분전반 커버 일체형 디스플레이": ["Power meter + display integrated into the panel cover","電力計＋分電盤カバー一体型ディスプレイ"],

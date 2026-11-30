@@ -1,19 +1,10 @@
 import { useLanguage } from "./language";
-import { Headphones, House, Building2, Landmark, School } from "lucide-react";
+import { House, Building2, Landmark, School } from "lucide-react";
 import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-warm-room.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
-import { ProductComparison } from "./ProductComparison";
-import { CONTACT_URL, Container, CtaButton, Figure } from "./shared";
-
-const SPECS = [
-  ["외형", "가로 17.5cm × 세로 14cm × 두께 2.6cm"],
-  ["디스플레이", "4.3인치 TFT LCD / 480 × 272", "대각선 약 11cm의 컬러 화면"],
-  ["프로세서", "ESP32-S3", "전력 데이터를 처리하고 화면을 제어하는 칩"],
-  ["전류 센서", "집게형 CT SCT-013", "전선에 집게처럼 끼워 흐르는 전류를 측정하는 센서"],
-  ["기판", "자체 설계 2층 기판 120 × 74 mm", "제품 내부의 전자부품과 회로를 연결하는 판"],
-] as const;
+import { CONTACT_URL, Container, CtaButton } from "./shared";
 
 const SEGMENTS = [
   { Icon: House, who: "일반 가정 (B2C)", copy: "우리 가족의 전기요금 관리와 에너지 절약.", img: family.url, alt: "가족이 함께 에너지 화면을 보는 모습" },
@@ -24,7 +15,7 @@ const SEGMENTS = [
 ];
 
 export function Purchase() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   return (
     <section id="purchase" className="bg-background pt-16 md:pt-24">
       <Container>
@@ -33,69 +24,6 @@ export function Purchase() {
           <br />
           <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,6vw,1.75rem)]">{t("스마트한 에너지 관리의 시작.")}</span>
         </h2>
-
-        <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <div className="@container min-w-0">
-            <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("01 · 상품 정보")}</p>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
-              {t("스마트폰 앱은 선택,")}
-              <br />
-              {t("기본기능은 제품에서 바로.")}
-            </h3>
-            <p className="mt-3 font-bold text-ink">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</p>
-            <table className="mt-6 w-full table-fixed text-left text-base">
-              <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">{t("개발 시제품 사양")}</caption>
-              <tbody className="divide-y divide-brand-border border-y border-brand-border">
-                {SPECS.map(([k, v, description]) => (
-                  <tr key={k}>
-                    <th scope="row" className="w-[6.0625rem] border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
-                      <span className="sr-only">{t(k)}</span>
-                      <span aria-hidden="true" className={language === "ko" ? "flex w-[5em] justify-between" : "block"}>
-                        {language === "ko" ? [...k.replaceAll(" ", "")].map((character, index) => (
-                          <span key={index}>{character}</span>
-                        )) : t(k)}
-                      </span>
-                    </th>
-                    <td className="py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg">
-                      <span className={
-                        k === "외형" && language === "ko"
-                          ? "whitespace-nowrap text-[clamp(0.475rem,calc((100cqw-7.25rem)/20),1.125rem)]"
-                          : k === "기판"
-                            ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]"
-                            : undefined
-                      }>{t(v)}</span>
-                      {description && (
-                        <span className="mt-1 block text-sm font-normal text-brand-slate">({t(description)})</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <Figure src="/powerboard-hero.webp" alt={t("POWERBOARD 제품 정면")} contain className="text-ink md:-order-1 md:self-center" />
-        </div>
-
-        <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("02 · 설치 안내")}</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
-            {t("분전반 커버를")}{" "}<span className="text-enerinfra-orange">{t("바꾸면")}</span>,{" "}
-            <br className="md:hidden" />
-            {t("전기가 보입니다.")}
-          </h3>
-          <p className="mt-3 text-ink">{t("설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.")}</p>
-          <ProductComparison className="mt-6" />
-        </div>
-
-        <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("03 · 구매 및 사후관리")}</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">{t("구매부터 설치, 사용까지 필요한 정보를 확인하세요.")}</h3>
-          <div className="mt-6 rounded-2xl bg-brand-neutral p-5">
-            <Headphones className="size-7 text-navy" aria-hidden />
-            <p className="mt-3 font-bold text-navy">{t("품질보증·A/S")}</p>
-            <p className="mt-1 text-sm text-ink">{t("품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.")}</p>
-          </div>
-        </div>
 
         <div className="mt-16">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
