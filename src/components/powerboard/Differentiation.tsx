@@ -50,22 +50,24 @@ export function Differentiation() {
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug md:text-[26px]">아이가 먼저 콘센트를 뽑습니다.</h3>
           </div>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div>
+            <div className="flex flex-col">
+              <p className="text-lg font-bold md:mt-4">아이부터 어르신까지,{" "}<br className="md:hidden" />함께 실천하는 에너지 절약.</p>
               <Figure
                 src={child.url}
                 alt="콘센트에 손을 뻗어 플러그를 뽑으려는 아이"
+                className="mt-4 md:-order-1 md:mt-0"
                 imgClassName="aspect-square"
               />
-              <p className="mt-4 text-lg font-bold">아이부터 어르신까지,{" "}<br className="md:hidden" />함께 실천하는 에너지 절약.</p>
             </div>
-            <div>
+            <div className="flex flex-col">
+              <p className="text-lg font-bold md:mt-4">가정에서 학교까지,{" "}<br className="md:hidden" />절약이 일상이 되는 변화.</p>
+              <p className="mt-2 text-background/80">학교에서도 선생님과 아이들이 함께 실천하는 탄소중립 에너지 절약을 지향합니다.</p>
               <Figure
                 src={school.url}
                 alt="교실에서 선생님과 아이들이 에너지 절약을 배우는 모습"
+                className="mt-4 md:-order-1 md:mt-0"
                 imgClassName="aspect-square"
               />
-              <p className="mt-4 text-lg font-bold">가정에서 학교까지,{" "}<br className="md:hidden" />절약이 일상이 되는 변화.</p>
-              <p className="mt-2 text-background/80">학교에서도 선생님과 아이들이 함께 실천하는 탄소중립 에너지 절약을 지향합니다.</p>
             </div>
           </div>
           <p className="mt-12 text-center text-[clamp(1rem,5.2vw,1.25rem)] font-extrabold text-orange md:text-2xl">

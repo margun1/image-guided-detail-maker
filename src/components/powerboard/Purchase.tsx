@@ -33,7 +33,6 @@ export function Purchase() {
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink md:self-center" />
           <div>
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 상품 정보</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
@@ -61,6 +60,7 @@ export function Purchase() {
               </tbody>
             </table>
           </div>
+          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink md:-order-1 md:self-center" />
         </div>
 
         <div className="mt-16">
@@ -88,16 +88,7 @@ export function Purchase() {
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 문의 안내</p>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
-              <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl bg-brand-neutral">
-                {s.img ? (
-                  <figure className="min-h-0 overflow-hidden">
-                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-full w-full object-cover" />
-                  </figure>
-                ) : (
-                  <div className="flex min-h-0 items-center justify-center bg-cream">
-                    <s.Icon className="size-20 text-navy" aria-hidden />
-                  </div>
-                )}
+              <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl bg-brand-neutral md:grid-rows-[minmax(0,1fr)_auto]">
                 <div className="flex items-start gap-3 p-5">
                   <s.Icon className="mt-1 size-6 shrink-0 text-orange-deep" aria-hidden />
                   <div className="min-w-0">
@@ -105,6 +96,15 @@ export function Purchase() {
                     <p className="text-ink">{s.copy}</p>
                   </div>
                 </div>
+                {s.img ? (
+                  <figure className="min-h-0 overflow-hidden md:-order-1">
+                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-full w-full object-cover" />
+                  </figure>
+                ) : (
+                  <div className="flex min-h-0 items-center justify-center bg-cream md:-order-1">
+                    <s.Icon className="size-20 text-navy" aria-hidden />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

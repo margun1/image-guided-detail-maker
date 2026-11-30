@@ -121,7 +121,6 @@ export function Trust() {
         </div>
 
         <div className="mt-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" className="text-ink" />
           <div className="@container min-w-0">
             <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · BRAND STORY</p>
             <div className="mt-3 flex items-center justify-between gap-3">
@@ -151,6 +150,7 @@ export function Trust() {
               </li>
             </ul>
           </div>
+          <Figure src={entry2.url} alt="따뜻한 현관에 설치된 POWERBOARD 에너지 모니터" className="text-ink md:-order-1" />
         </div>
 
         <Faq />

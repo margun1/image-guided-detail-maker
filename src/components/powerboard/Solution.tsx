@@ -68,11 +68,6 @@ export function Solution() {
         <div className="mt-14 space-y-16 md:space-y-24">
           {BENEFITS.map((b, i) => (
             <article key={b.no} className={`grid items-center gap-8 md:gap-12 ${i === 0 ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : i === 1 ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "md:grid-cols-2"}`}>
-              <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                {"visual" in b ? b.visual : (
-                  <Figure src={b.img} alt={b.alt} className="overflow-hidden rounded-2xl" imgClassName="aspect-square" />
-                )}
-              </div>
               <div className="@container min-w-0 pl-8">
                 <p className="relative text-[28px] font-extrabold leading-snug text-navy md:text-[32px]">
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute -left-8 top-[0.18em] size-6 fill-brand-red">
@@ -87,6 +82,11 @@ export function Solution() {
                 <div className={`mt-5 ${i === 0 ? "-ml-8" : "max-md:-ml-8"}`}>
                   <FeatureChecklist items={b.features} stackOnMobile singleRowOnDesktop={i === 0} leftStackOnDesktop={i === 2} />
                 </div>
+              </div>
+              <div className={i === 1 ? "" : "md:-order-1"}>
+                {"visual" in b ? b.visual : (
+                  <Figure src={b.img} alt={b.alt} className="overflow-hidden rounded-2xl" imgClassName="aspect-square" />
+                )}
               </div>
             </article>
           ))}
