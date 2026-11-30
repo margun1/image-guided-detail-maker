@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" fill="none">
+          <defs><linearGradient id="cvA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCFAF5"/><stop offset="1" stop-color="#EEE6D6"/></linearGradient>
+          <marker id="arA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2A31B"/></marker></defs>
+          <rect x="44" y="50" width="124" height="104" rx="10" fill="#E6EAF1" stroke="#C6CEDA" stroke-width="1.5"/>
+          <rect x="56" y="96" width="100" height="4" rx="2" fill="#C6CEDA"/>
+          <g stroke="#C3CBD6" stroke-width="1.2" fill="#fff">
+            <rect x="58" y="66" width="13" height="44" rx="2"/><rect x="74" y="66" width="13" height="44" rx="2"/><rect x="90" y="66" width="13" height="44" rx="2"/>
+            <rect x="106" y="66" width="13" height="44" rx="2"/><rect x="122" y="66" width="13" height="44" rx="2"/><rect x="138" y="66" width="13" height="44" rx="2"/>
+          </g>
+          <g><rect x="61" y="74" width="7" height="11" rx="1.5" fill="#F2A31B"/><rect x="77" y="74" width="7" height="11" rx="1.5" fill="#F2A31B"/><rect x="93" y="74" width="7" height="11" rx="1.5" fill="#B7BEC8"/>
+            <rect x="109" y="74" width="7" height="11" rx="1.5" fill="#F2A31B"/><rect x="125" y="74" width="7" height="11" rx="1.5" fill="#F2A31B"/><rect x="141" y="74" width="7" height="11" rx="1.5" fill="#B7BEC8"/></g>
+          <g stroke="#9DA8B8" stroke-width="2" stroke-linecap="round"><path d="M64.5 110v34M80.5 110v34M112.5 110v34M128.5 110v34"/></g>
+          <ellipse cx="176" cy="116" rx="48" ry="7" fill="#0E1B33" opacity=".07"/>
+          <g transform="rotate(-9 172 58)">
+            <rect x="118" y="14" width="108" height="90" rx="9" fill="url(#cvA)" stroke="#D6CBB5" stroke-width="1.5"/>
+            <rect x="134" y="30" width="76" height="42" rx="4" fill="#fff" fill-opacity=".55" stroke="#D6CBB5"/>
+            <circle cx="126" cy="22" r="2.6" fill="#CFC3AB"/><circle cx="218" cy="22" r="2.6" fill="#CFC3AB"/><circle cx="126" cy="96" r="2.6" fill="#CFC3AB"/><circle cx="218" cy="96" r="2.6" fill="#CFC3AB"/>
+          </g>
+          <path d="M92 40C96 24 106 16 116 13" stroke="#F2A31B" stroke-width="3" stroke-linecap="round" marker-end="url(#arA)"/>
+          <g transform="translate(28 30)"><circle r="5" fill="#E4DBC9" stroke="#C2B69E"/><path d="M-2.6 0h5.2M0-2.6v5.2" stroke="#A89A7E" stroke-width="1.3" stroke-linecap="round"/></g>
+          <g transform="translate(44 18)"><circle r="4" fill="#E4DBC9" stroke="#C2B69E"/><path d="M-2 0h4M0-2v4" stroke="#A89A7E" stroke-width="1.2" stroke-linecap="round"/></g>
+        </svg>

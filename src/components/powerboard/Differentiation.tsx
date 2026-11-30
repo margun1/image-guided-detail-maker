@@ -1,5 +1,4 @@
 import { useLanguage } from "./language";
-import { Headphones } from "lucide-react";
 import { CroppedProductPhoto, ProductComparison } from "./ProductComparison";
 import { Container } from "./shared";
 
@@ -9,6 +8,12 @@ const SPECS = [
   ["프로세서", "ESP32-S3", "전력 데이터를 처리하고 화면을 제어하는 칩"],
   ["전류 센서", "집게형 CT SCT-013", "전선에 집게처럼 끼워 흐르는 전류를 측정하는 센서"],
   ["기판", "자체 설계 2층 기판 120 × 74 mm", "제품 내부의 전자부품과 회로를 연결하는 판"],
+] as const;
+
+const INSTALLATION_STEPS = [
+  { image: "remove-cover", title: "커버를 뗍니다", description: "기존 분전반 커버의 나사만 풉니다." },
+  { image: "attach-sensor", title: "센서를 물립니다", description: "CT 클램프를 회로 전선에 끼웁니다. 전선은 그대로입니다." },
+  { image: "mount-powerboard", title: "POWERBOARD를 끼웁니다", description: "같은 자리에 장착하면 화면이 켜집니다." },
 ] as const;
 
 export function Differentiation() {
@@ -79,10 +84,40 @@ export function Differentiation() {
         <div className="mt-16">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("03 · 구매 및 사후관리")}</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">{t("구매부터 설치, 사용까지 필요한 정보를 확인하세요.")}</h3>
-          <div className="mt-6 rounded-2xl bg-brand-neutral p-5">
-            <Headphones className="size-7 text-navy" aria-hidden />
-            <p className="mt-3 font-bold text-navy">{t("품질보증·A/S")}</p>
-            <p className="mt-1 text-sm text-ink">{t("품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.")}</p>
+          <div className="mt-8 rounded-2xl bg-background px-4 py-8 sm:px-6 md:px-8 md:py-12">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-bold tracking-wider text-navy">
+                <span className="size-1.5 rounded-full bg-orange" aria-hidden="true" />
+                INSTALLATION
+              </p>
+              <h4 className="mt-4 text-2xl font-extrabold leading-tight text-navy md:text-4xl">
+                {t("커버 하나 바꾸는 시간이면 됩니다.")}
+              </h4>
+              <p className="mt-3 text-sm text-brand-slate md:text-base">
+                {t("전선을 자르지 않습니다. 기존 분전반의 커버를 떼고, 센서를 물리고, POWERBOARD를 끼웁니다.")}
+              </p>
+            </div>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {INSTALLATION_STEPS.map(({ image, title, description }, index) => (
+                <li key={image} className="overflow-hidden rounded-2xl border border-brand-border">
+                  <img
+                    src={`/installation/${image}.svg`}
+                    alt=""
+                    width={240}
+                    height={170}
+                    loading="lazy"
+                    className="block aspect-[24/17] w-full bg-brand-neutral object-contain"
+                  />
+                  <div className="border-t border-brand-border p-4 md:p-5">
+                    <span className="inline-block rounded-full bg-cream px-3 py-1 text-xs font-bold tracking-wide text-navy">
+                      STEP {index + 1}
+                    </span>
+                    <h5 className="mt-3 font-extrabold text-navy">{t(title)}</h5>
+                    <p className="mt-2 text-sm leading-relaxed text-brand-slate">{t(description)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </Container>
