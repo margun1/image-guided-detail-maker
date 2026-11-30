@@ -10,9 +10,9 @@ const SPECS = [
   ["기판", "자체 설계 2층 기판 120 × 74 mm", "제품 내부의 전자부품과 회로를 연결하는 판"],
 ] as const;
 
-const INSTALLATION_STEPS: readonly { image: string; title: string; subtitle?: string; description: string }[] = [
+const INSTALLATION_STEPS = [
   { image: "remove-cover", title: "커버를 뗍니다", description: "기존 분전반 커버의 나사만 풉니다." },
-  { image: "attach-sensor", title: "센서를 물립니다", subtitle: "CT클램프(집게형 센서)", description: "CT 클램프를 회로 전선에 끼웁니다. 전선은 그대로입니다." },
+  { image: "attach-sensor", title: "센서를 물립니다", description: "CT클램프(집게형 센서)를 회로 전선에 끼웁니다. 전선은 그대로입니다." },
   { image: "mount-powerboard", title: "POWERBOARD를 끼웁니다", description: "같은 자리에 장착하면 화면이 켜집니다." },
 ] as const;
 
@@ -98,7 +98,7 @@ export function Differentiation() {
               </p>
             </div>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {INSTALLATION_STEPS.map(({ image, title, subtitle, description }, index) => (
+              {INSTALLATION_STEPS.map(({ image, title, description }, index) => (
                 <li key={image} className="overflow-hidden rounded-2xl border border-brand-border">
                   <img
                     src={`/installation/${image}.svg`}
@@ -113,7 +113,6 @@ export function Differentiation() {
                       STEP {index + 1}
                     </span>
                     <h5 className="mt-3 font-extrabold text-navy">{t(title)}</h5>
-                    {subtitle && <p className="mt-1 text-sm font-semibold text-navy">{t(subtitle)}</p>}
                     <p className="mt-2 text-sm leading-relaxed text-brand-slate">{t(description)}</p>
                   </div>
                 </li>
