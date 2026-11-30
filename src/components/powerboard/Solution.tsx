@@ -8,7 +8,7 @@ function getBenefits(t: Translate) {
   return [
     {
       no: t("혜택 01 · 전기요금 관리"),
-      title: <>{t("고지서보다")}{" "}<span className="text-[1.2em] font-black text-brand-red">{t("먼저 보는")}</span>{" "}{t("우리집 전기요금")}</>,
+      title: <>{t("고지서보다")}{" "}<span className="text-[1.2em] font-black text-brand-red">{t("먼저 보는")}</span><br />{t("우리집 전기요금")}</>,
       body: [],
       features: [t("실시간 전력 사용량"), t("전기요금 정보"), t("누진구간 확인")],
       img: family.url,
@@ -64,9 +64,8 @@ export function Solution() {
     <section id="solution" className="bg-background py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          {t("분전반 커버를")}{" "}<span className="text-enerinfra-orange">{t("바꾸면")}</span>,
-          <br />
-          {t("전기가 보입니다.")}
+          {t("분전반 커버를 바꾸는데")}{" "}
+          <span className="inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
         </h2>
         <div className="mt-14 space-y-16 md:space-y-24">
           {getBenefits(t).map((b, i) => (
