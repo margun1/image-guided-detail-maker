@@ -36,6 +36,7 @@ export function Differentiation() {
           </h3>
           <p className="mt-3 font-bold text-ink">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</p>
           <div className="mt-4 grid items-start gap-8 md:grid-cols-2 md:gap-12">
+            <CroppedProductPhoto alt={t("POWERBOARD 제품 정면")} className="md:self-center" />
             <div className="@container min-w-0">
               <table className="w-full table-fixed text-left text-base">
                 <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">{t("개발 시제품 사양")}</caption>
@@ -67,7 +68,6 @@ export function Differentiation() {
                 </tbody>
               </table>
             </div>
-            <CroppedProductPhoto alt={t("POWERBOARD 제품 정면")} className="md:-order-1 md:self-center" />
           </div>
         </div>
 
