@@ -2,7 +2,6 @@ import { useLanguage, type Translate } from "./language";
 import { ArrowRight } from "lucide-react";
 import family from "@/assets/family-energy.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
-import { ProductComparison } from "./ProductComparison";
 import { Container, FeatureChecklist, Figure } from "./shared";
 
 function getBenefits(t: Translate) {
@@ -95,7 +94,6 @@ export function Solution() {
             </article>
           ))}
         </div>
-        <ProductComparison className="mt-16 md:mt-24" />
       </Container>
     </section>
   );

@@ -2,6 +2,7 @@ import { useLanguage } from "./language";
 import { Gauge, Layers, HandHeart } from "lucide-react";
 import child from "@/assets/child-outlet.png.asset.json";
 import school from "@/assets/school-lesson.png.asset.json";
+import { ProductComparison } from "./ProductComparison";
 import { Container, CtaButton, Figure } from "./shared";
 
 export function Differentiation() {
@@ -29,6 +30,7 @@ export function Differentiation() {
               <span className="underline underline-offset-4 max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.35vw,1rem)]">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</span>
               <br className="md:hidden" />{t("로 구성")}
             </p>
+            <ProductComparison className="mt-6 max-md:-mx-4" />
           </article>
 
           <article className="rounded-2xl bg-background/5 p-6 ring-1 ring-background/15 md:p-8">
