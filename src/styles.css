@@ -207,13 +207,22 @@
 .hand-drawn-circle {
   position: relative;
   isolation: isolate;
+  padding-inline: 0.5em;
+  padding-bottom: 0.12em;
 }
 
 .hand-drawn-circle::after {
   position: absolute;
   z-index: -1;
-  inset: -0.88em -0.5em -0.32em;
+  inset: -0.88em -0.12em -0.28em;
   background: url("/powerboard-hand-circle.svg") center / 100% 100% no-repeat;
   content: "";
   pointer-events: none;
+}
+
+
+@media (width < 48rem) {
+  .hand-drawn-circle {
+    margin-top: 0.48em;
+  }
 }
