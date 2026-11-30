@@ -196,3 +196,10 @@
 [data-language]:not([data-language="ko"]) main ul[class*="md:flex-nowrap"] {
   flex-wrap: wrap;
 }
+
+.hand-drawn-underline {
+  padding-bottom: 0.19em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 11' preserveAspectRatio='none'%3E%3Cpath d='M2 8C42 3 99 2 148 4C179 5 201 5 218 2' fill='none' stroke='%23e0312b' stroke-width='2.9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 0.22em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

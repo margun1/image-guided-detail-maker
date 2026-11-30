@@ -64,8 +64,10 @@ export function Solution() {
     <section id="solution" className="bg-background py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          {t("분전반 커버를 바꾸는데")}{" "}
-          <span className="inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
+          <span className="hand-drawn-underline">
+            {t("분전반 커버를 바꾸는데")}{" "}
+            <span className="inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
+          </span>
         </h2>
         <div className="mt-14 space-y-16 md:space-y-24">
           {getBenefits(t).map((b, i) => (

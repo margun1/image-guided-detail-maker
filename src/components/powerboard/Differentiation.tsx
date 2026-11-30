@@ -69,8 +69,10 @@ export function Differentiation() {
         <div className="mt-16">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("02 · 설치 안내")}</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
-            {t("분전반 커버를 바꾸는데")}{" "}
-            <span className="inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
+            <span className="hand-drawn-underline">
+              {t("분전반 커버를 바꾸는데")}{" "}
+              <span className="inline-block text-[1.25em] font-black text-brand-red">{t("단 10분")}</span>{" !!"}
+            </span>
           </h3>
           <p className="mt-3 text-ink">{t("설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.")}</p>
           <ProductComparison className="mt-6" />
