@@ -133,6 +133,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "커버를 뗍니다": ["Remove the cover", "カバーを外す"],
   "기존 분전반 커버의 나사만 풉니다.": ["Unscrew the existing panel cover.", "既存カバーのネジを外します。"],
   "센서를 물립니다": ["Attach the sensors", "センサーを取り付ける"],
+  "CT클램프(집게형 센서)": ["CT clamp (clip-on sensor)", "CTクランプ（クリップ式センサー）"],
   "CT 클램프를 회로 전선에 끼웁니다. 전선은 그대로입니다.": ["CT clamps go around the circuit wires. The wires stay intact.", "CTクランプを回路の電線に挟みます。電線はそのままです。"],
   "POWERBOARD를 끼웁니다": ["Fit POWERBOARD", "POWERBOARDをはめる"],
   "같은 자리에 장착하면 화면이 켜집니다.": ["Mount it in the same place and the display turns on.", "同じ位置に装着すると画面が点灯します。"],
