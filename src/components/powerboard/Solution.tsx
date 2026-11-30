@@ -1,72 +1,76 @@
+import { useLanguage, type Translate } from "./language";
 import { ArrowRight } from "lucide-react";
 import family from "@/assets/family-energy.png.asset.json";
 import entry1 from "@/assets/entryway-01.webp.asset.json";
 import { ProductComparison } from "./ProductComparison";
 import { Container, FeatureChecklist, Figure } from "./shared";
 
-const BENEFITS = [
-  {
-    no: "혜택 01 · 전기요금 관리",
-    title: <>고지서보다 <span className="text-[1.2em] font-black text-brand-red">먼저 보는</span> 우리집 전기요금</>,
-    body: [],
-    features: ["실시간 전력 사용량", "전기요금 정보", "누진구간 확인"],
-    img: family.url,
-    alt: "가족이 함께 분전반 위 POWERBOARD 화면을 보는 모습",
-  },
-  {
-    no: "혜택 02 · 에너지 복지",
-    title: (
-      <>
-        필요한 에너지는 쓰고,{" "}
-        <br className="md:hidden" />
-        사용량은 <span className="text-[1.2em] font-black text-brand-red">똑똑</span>하게 관리하세요!
-      </>
-    ),
-    body: ["에너지바우처 사용량과 잔여량을 한 눈에 확인!!"],
-    features: ["에너지 바우처"],
-    visual: (
-      <figure className="grid grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-center gap-2 sm:gap-3">
-        <img
-          src="/powerboard-voucher.webp"
-          alt="스마트폰의 에너지바우처 잔액과 사용 내역 화면"
-          width={960}
-          height={960}
-          loading="lazy"
-          className="h-auto w-full rounded-xl"
-        />
-        <ArrowRight className="size-6 text-brand-red" aria-hidden="true" />
-        <img
-          src="/powerboard-hero.webp"
-          alt="POWERBOARD 분전반 커버 일체형 디스플레이 제품 정면"
-          width={1360}
-          height={1156}
-          loading="lazy"
-          className="h-auto w-full rounded-xl"
-        />
-      </figure>
-    ),
-  },
-  {
-    no: "혜택 03 · 사용 편의성",
-    title: <>매일 지나치는 분전반이<br /><span className="text-brand-red">에너지관리장치</span>로</>,
-    body: [],
-    features: ["분전반 커버 일체형", "상시 모니터링", "앱과 인터넷 없이도 기본 기능 사용"],
-    img: entry1.url,
-    alt: "따뜻한 현관 벽에 설치된 POWERBOARD 에너지 모니터",
-  },
-];
+function getBenefits(t: Translate) {
+  return [
+    {
+      no: t("혜택 01 · 전기요금 관리"),
+      title: <>{t("고지서보다")}{" "}<span className="text-[1.2em] font-black text-brand-red">{t("먼저 보는")}</span>{" "}{t("우리집 전기요금")}</>,
+      body: [],
+      features: [t("실시간 전력 사용량"), t("전기요금 정보"), t("누진구간 확인")],
+      img: family.url,
+      alt: t("가족이 함께 분전반 위 POWERBOARD 화면을 보는 모습"),
+    },
+    {
+      no: t("혜택 02 · 에너지 복지"),
+      title: (
+        <>
+          {t("필요한 에너지는 쓰고,")}{" "}
+          <br className="md:hidden" />
+          {t("사용량은")}{" "}<span className="text-[1.2em] font-black text-brand-red">{t("똑똑")}</span>{t("하게 관리하세요!")}
+        </>
+      ),
+      body: [t("에너지바우처 사용량과 잔여량을 한 눈에 확인!!")],
+      features: [t("에너지 바우처")],
+      visual: (
+        <figure className="grid grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] items-center gap-2 sm:gap-3">
+          <img
+            src="/powerboard-voucher.webp"
+            alt={t("스마트폰의 에너지바우처 잔액과 사용 내역 화면")}
+            width={960}
+            height={960}
+            loading="lazy"
+            className="h-auto w-full rounded-xl"
+          />
+          <ArrowRight className="size-6 text-brand-red" aria-hidden="true" />
+          <img
+            src="/powerboard-hero.webp"
+            alt={t("POWERBOARD 분전반 커버 일체형 디스플레이 제품 정면")}
+            width={1360}
+            height={1156}
+            loading="lazy"
+            className="h-auto w-full rounded-xl"
+          />
+        </figure>
+      ),
+    },
+    {
+      no: t("혜택 03 · 사용 편의성"),
+      title: <>{t("매일 지나치는 분전반이")}<br /><span className="text-brand-red">{t("에너지관리장치")}</span>{t("로")}</>,
+      body: [],
+      features: [t("분전반 커버 일체형"), t("상시 모니터링"), t("앱과 인터넷 없이도 기본 기능 사용")],
+      img: entry1.url,
+      alt: t("따뜻한 현관 벽에 설치된 POWERBOARD 에너지 모니터"),
+    },
+  ];
+}
 
 export function Solution() {
+  const { t } = useLanguage();
   return (
     <section id="solution" className="bg-background py-16 md:py-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>,
+          {t("분전반 커버를")}{" "}<span className="text-enerinfra-orange">{t("바꾸면")}</span>,
           <br />
-          전기가 보입니다.
+          {t("전기가 보입니다.")}
         </h2>
         <div className="mt-14 space-y-16 md:space-y-24">
-          {BENEFITS.map((b, i) => (
+          {getBenefits(t).map((b, i) => (
             <article key={b.no} className={`grid items-center gap-8 md:gap-12 ${i === 0 ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : i === 1 ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "md:grid-cols-2"}`}>
               <div className="@container min-w-0 pl-8">
                 <p className="relative text-[28px] font-extrabold leading-snug text-navy md:text-[32px]">

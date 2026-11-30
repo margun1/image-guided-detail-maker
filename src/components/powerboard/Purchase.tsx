@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { Headphones, House, Building2, Landmark, School } from "lucide-react";
 import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
@@ -23,82 +24,83 @@ const SEGMENTS = [
 ];
 
 export function Purchase() {
+  const { t, language } = useLanguage();
   return (
     <section id="purchase" className="bg-background pt-16 md:pt-24">
       <Container>
         <h2 className="text-center text-[28px] font-extrabold leading-snug text-navy md:text-[40px]">
-          우리 가족을 위한
+          {t("우리 가족을 위한")}
           <br />
-          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,6vw,1.75rem)]">스마트한 에너지 관리의 시작.</span>
+          <span className="max-md:whitespace-nowrap max-md:text-[clamp(1rem,6vw,1.75rem)]">{t("스마트한 에너지 관리의 시작.")}</span>
         </h2>
 
         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 md:gap-12">
           <div>
-            <p className="text-lg font-bold leading-snug text-navy md:text-xl">01 · 상품 정보</p>
+            <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("01 · 상품 정보")}</p>
             <h3 className="mt-2 text-[22px] font-extrabold leading-snug text-navy md:text-[26px]">
-              스마트폰 앱은 선택,
+              {t("스마트폰 앱은 선택,")}
               <br />
-              기본기능은 제품에서 바로.
+              {t("기본기능은 제품에서 바로.")}
             </h3>
-            <p className="mt-3 font-bold text-ink">전력측정기 + 분전반 커버 일체형 디스플레이</p>
+            <p className="mt-3 font-bold text-ink">{t("전력측정기 + 분전반 커버 일체형 디스플레이")}</p>
             <table className="mt-6 w-full text-left text-base">
-              <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">개발 시제품 사양</caption>
+              <caption className="mb-2 bg-brand-neutral px-3 py-2 text-center text-lg font-bold text-navy md:text-xl">{t("개발 시제품 사양")}</caption>
               <tbody className="divide-y divide-brand-border border-y border-brand-border">
                 {SPECS.map(([k, v]) => (
                   <tr key={k}>
                     <th scope="row" className="w-0 border-r border-brand-border py-3 pr-4 align-top font-semibold text-navy">
-                      <span className="sr-only">{k}</span>
-                      <span aria-hidden="true" className="flex w-[5em] justify-between">
-                        {[...k.replaceAll(" ", "")].map((character, index) => (
+                      <span className="sr-only">{t(k)}</span>
+                      <span aria-hidden="true" className={language === "ko" ? "flex w-[5em] justify-between" : "block"}>
+                        {language === "ko" ? [...k.replaceAll(" ", "")].map((character, index) => (
                           <span key={index}>{character}</span>
-                        ))}
+                        )) : t(k)}
                       </span>
                     </th>
-                    <td className={`py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg ${k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : ""}`}>{v}</td>
+                    <td className={`py-3 pl-4 font-bold text-ink md:pl-5 md:text-lg ${k === "기판" ? "max-md:whitespace-nowrap max-md:text-[clamp(0.625rem,3.45vw,1rem)]" : ""}`}>{t(v)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <Figure src="/powerboard-hero.webp" alt="POWERBOARD 제품 정면" contain className="text-ink md:-order-1 md:self-center" />
+          <Figure src="/powerboard-hero.webp" alt={t("POWERBOARD 제품 정면")} contain className="text-ink md:-order-1 md:self-center" />
         </div>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">02 · 설치 안내</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("02 · 설치 안내")}</p>
           <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">
-            분전반 커버를 <span className="text-enerinfra-orange">바꾸면</span>,{" "}
+            {t("분전반 커버를")}{" "}<span className="text-enerinfra-orange">{t("바꾸면")}</span>,{" "}
             <br className="md:hidden" />
-            전기가 보입니다.
+            {t("전기가 보입니다.")}
           </h3>
-          <p className="mt-3 text-ink">설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.</p>
+          <p className="mt-3 text-ink">{t("설치 가능 여부 및 센서 설치 조건은 사전 상담을 통해 확인해 주세요.")}</p>
           <ProductComparison className="mt-6" />
         </div>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">03 · 구매 및 사후관리</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">구매부터 설치, 사용까지 필요한 정보를 확인하세요.</h3>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("03 · 구매 및 사후관리")}</p>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">{t("구매부터 설치, 사용까지 필요한 정보를 확인하세요.")}</h3>
           <div className="mt-6 rounded-2xl bg-brand-neutral p-5">
             <Headphones className="size-7 text-navy" aria-hidden />
-            <p className="mt-3 font-bold text-navy">품질보증·A/S</p>
-            <p className="mt-1 text-sm text-ink">품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.</p>
+            <p className="mt-3 font-bold text-navy">{t("품질보증·A/S")}</p>
+            <p className="mt-1 text-sm text-ink">{t("품질보증 및 A/S 관련 사항은 문의 상담 시 확인해 주세요.")}</p>
           </div>
         </div>
 
         <div className="mt-16">
-          <p className="text-lg font-bold leading-snug text-navy md:text-xl">04 · 고객별 문의 안내</p>
+          <p className="text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {SEGMENTS.map((s) => (
               <li key={s.who} className="grid aspect-square min-w-0 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl bg-brand-neutral md:grid-rows-[minmax(0,1fr)_auto]">
                 <div className="flex items-start gap-3 p-5">
                   <s.Icon className="mt-1 size-6 shrink-0 text-orange-deep" aria-hidden />
                   <div className="min-w-0">
-                    <p className="font-bold text-navy">{s.who}</p>
-                    <p className="text-ink">{s.copy}</p>
+                    <p className="font-bold text-navy">{t(s.who)}</p>
+                    <p className="text-ink">{t(s.copy)}</p>
                   </div>
                 </div>
                 {s.img ? (
                   <figure className="min-h-0 overflow-hidden md:-order-1">
-                    <img src={s.img} alt={s.alt} loading="lazy" className="block h-full w-full object-cover" />
+                    <img src={s.img} alt={t(s.alt)} loading="lazy" className="block h-full w-full object-cover" />
                   </figure>
                 ) : (
                   <div className="flex min-h-0 items-center justify-center bg-cream md:-order-1">
@@ -114,24 +116,24 @@ export function Purchase() {
       <div className="mt-20 bg-navy [--cta-focus:var(--color-orange)] py-16 text-center text-background md:py-24">
         <Container>
           <ul className="space-y-1 text-background/80 md:text-lg">
-            <li><strong className="text-[1.25em] font-black text-white">POWERBOARD</strong>의 제품 정보를 더 자세히 알아보세요.</li>
-            <li><strong className="font-bold text-white">제품 카탈로그</strong> 및 <strong className="font-bold text-white">제안서 문의</strong>.</li>
-            <li><strong className="font-bold text-white">기업·공공기관·학교</strong> 문의 상담.</li>
+            <li><strong className="text-[1.25em] font-black text-white">POWERBOARD</strong>{t("의 제품 정보를 더 자세히 알아보세요.")}</li>
+            <li><strong className="font-bold text-white">{t("제품 카탈로그")}</strong>{" "}{t("및")}{" "}<strong className="font-bold text-white">{t("제안서 문의")}</strong>.</li>
+            <li><strong className="font-bold text-white">{t("기업·공공기관·학교")}</strong>{" "}{t("문의 상담.")}</li>
           </ul>
           <p className="mt-8 text-[30px] font-extrabold leading-tight md:text-[44px]">
-            에너지가 <span className="text-enerinfra-orange">보이면</span>,
+            {t("에너지가")}{" "}<span className="text-enerinfra-orange">{t("보이면")}</span>,
             <br />
-            <span className="text-orange">절약</span><span className="text-white">이 시작됩니다!</span>
+            <span className="text-orange">{t("절약")}</span><span className="text-white">{t("이 시작됩니다!")}</span>
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <CtaButton href={CONTACT_URL}>
               <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
-                우리집 전기요금 다이어트
+                {t("우리집 전기요금 다이어트")}
                 <br />
                 Let's Go !!
               </span>
             </CtaButton>
-            <CtaButton variant="outline">에너인프라 공식 홈페이지 바로가기</CtaButton>
+            <CtaButton variant="outline">{t("에너인프라 공식 홈페이지 바로가기")}</CtaButton>
           </div>
         </Container>
       </div>

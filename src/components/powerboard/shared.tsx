@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { Check, CircleArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -19,6 +20,10 @@ export function CtaButton({
   compact?: boolean;
   href?: string;
 }) {
+  const { language } = useLanguage();
+  const localizedHref = href === CTA_URL || href === CONTACT_URL
+    ? href.replace("lang=ko", `lang=${language}`)
+    : href;
   const base =
     "inline-flex min-h-12 items-center justify-center rounded-full py-3 text-base font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 md:text-lg";
   const styles =
@@ -26,7 +31,7 @@ export function CtaButton({
       ? `gap-2 bg-orange text-navy hover:bg-orange/85 focus-visible:outline-[color:var(--cta-focus,var(--color-brand-blue))] ${compact ? "px-3" : "px-2 sm:gap-3 sm:px-7"}`
       : "border-2 border-background px-7 text-background hover:bg-background hover:text-navy focus-visible:outline-orange";
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
+    <a href={localizedHref} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
       {children}
       {variant === "orange" && (
         <CircleArrowRight

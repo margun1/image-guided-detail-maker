@@ -174,7 +174,7 @@
     border-color: var(--color-border);
   }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 148px; }
   body {
     font-family: var(--font-sans);
     line-height: 1.65;
@@ -183,3 +183,16 @@
   }
 }
 
+
+/* Korean headings are fitted to fixed lines. Allow longer translations to wrap. */
+[data-language]:not([data-language="ko"]) main [class*="whitespace-nowrap"] {
+  white-space: normal;
+}
+
+[data-language="ja"] .break-keep {
+  word-break: normal;
+}
+
+[data-language]:not([data-language="ko"]) main ul[class*="md:flex-nowrap"] {
+  flex-wrap: wrap;
+}

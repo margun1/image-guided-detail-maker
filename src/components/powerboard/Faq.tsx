@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -17,6 +18,7 @@ const FAQ = [
 ] as const;
 
 export function Faq() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
   const allOpen = open.size === FAQ.length;
   const toggle = (i: number) =>
@@ -32,14 +34,14 @@ export function Faq() {
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0">
           <p className="text-lg font-bold leading-snug text-navy md:text-xl">05 · FAQ</p>
-          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">자주 묻는 질문</h3>
+          <h3 className="mt-2 text-[22px] font-extrabold text-navy md:text-[26px]">{t("자주 묻는 질문")}</h3>
         </div>
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(FAQ.map((_, i) => i)))}
           className="min-h-11 shrink-0 rounded-full border border-navy px-4 text-sm font-semibold text-navy hover:bg-navy hover:text-background"
         >
-          {allOpen ? "전체 닫기" : "전체 펼치기"}
+          {allOpen ? t("전체 닫기") : t("전체 펼치기")}
         </button>
       </div>
       <ul className="mt-6 divide-y divide-brand-border overflow-hidden rounded-2xl bg-background">
@@ -56,12 +58,12 @@ export function Faq() {
                   onClick={() => toggle(i)}
                   className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy hover:bg-cream md:px-6"
                 >
-                  <span className="min-w-0">Q. {q}</span>
+                  <span className="min-w-0">Q. {t(q)}</span>
                   <ChevronDown className={`size-5 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
                 </button>
               </h4>
               <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={!isOpen} className="px-5 pb-5 text-ink md:px-6">
-                {a}
+                {t(a)}
               </div>
             </li>
           );
