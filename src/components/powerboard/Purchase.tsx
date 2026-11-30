@@ -1,5 +1,5 @@
 import { useLanguage } from "./language";
-import { House, Building2, Landmark, School } from "lucide-react";
+import { CircleArrowRight, House, Building2, Landmark, School } from "lucide-react";
 import business from "@/assets/business-energy.png.asset.json";
 import family from "@/assets/family-energy.png.asset.json";
 import senior from "@/assets/senior-warm-room.png.asset.json";
@@ -15,7 +15,7 @@ const SEGMENTS = [
 ];
 
 export function Purchase() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   return (
     <section id="purchase" className="bg-background pt-16 md:pt-24">
       <Container>
@@ -32,10 +32,11 @@ export function Purchase() {
           <div className="flex items-center justify-between gap-3">
             <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">{t("04 · 고객별 문의 안내")}</p>
             <a
-              href={CONTACT_URL.replace("lang=ko", `lang=${language}`)}
-              className="inline-flex min-h-11 max-w-[52%] shrink-0 items-center justify-center rounded-full bg-enerinfra-orange px-3 py-2 text-center text-xs font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue motion-safe:animate-recruitment-blink hover:animate-none sm:px-4 sm:text-sm"
+              href={CONTACT_URL}
+              className="inline-flex min-h-11 max-w-[52%] shrink-0 items-center justify-center gap-2 rounded-full bg-enerinfra-orange py-2 pr-4 pl-3 text-center text-xs font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue motion-safe:animate-recruitment-blink hover:animate-none sm:px-4 sm:text-sm"
             >
-              {t("시범설치가구 상시모집 중")}
+              <span>{t("시범설치가구 상시모집 중")}</span>
+              <CircleArrowRight className="size-5 shrink-0 motion-safe:animate-cta-arrow" aria-hidden="true" />
             </a>
           </div>
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
