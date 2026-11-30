@@ -26,7 +26,7 @@ export const translations: Readonly<Record<string, readonly [string, string]>> =
   "전기 공사 없이": ["No electrical work","電気工事不要"],
   "앱 없이": ["No app needed","アプリ不要"],
   "항상 켜진 화면": ["Always-on display","常時表示"],
-  "우리집 전기요금 다이어트": ["Lower your home energy bill","わが家の電気代を節約"],
+  "무료설치 상담 신청하기": ["Request a free installation consultation", "無料設置の相談を申し込む"],
   "이번 달 전기요금은 또 얼마나 나올까요?": ["How much will my electricity bill be this month?","今月の電気料金はいくらになるのでしょうか？"],
   "지금 우리집은 전기를 얼마나 쓰고 있을까요?": ["How much electricity is my home using right now?","わが家は今、どれくらい電気を使っていますか？"],
   "얼마나 더 쓰면 누진요금이 올라갈까요?": ["How much more can I use before I enter the next pricing tier?","あとどれくらい使うと料金区分が上がりますか？"],

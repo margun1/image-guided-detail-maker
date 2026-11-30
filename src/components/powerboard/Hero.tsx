@@ -40,9 +40,7 @@ export function Hero() {
         <div className="mt-8">
           <CtaButton href={CONTACT_URL}>
             <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
-              {t("우리집 전기요금 다이어트")}
-              <br />
-              Let's Go !!
+              {t("무료설치 상담 신청하기")}
             </span>
           </CtaButton>
         </div>

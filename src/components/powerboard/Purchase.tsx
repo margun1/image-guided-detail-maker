@@ -128,9 +128,7 @@ export function Purchase() {
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <CtaButton href={CONTACT_URL}>
               <span className="text-center text-[1.0625rem] leading-[1.6] md:text-xl">
-                {t("우리집 전기요금 다이어트")}
-                <br />
-                Let's Go !!
+                {t("무료설치 상담 신청하기")}
               </span>
             </CtaButton>
             <CtaButton variant="outline">{t("에너인프라 공식 홈페이지 바로가기")}</CtaButton>
