@@ -32,10 +32,10 @@ export function Purchase() {
           <div className="flex items-center justify-between gap-3">
             <p className="min-w-0 text-lg font-bold leading-snug text-navy md:text-xl">
               {language === "ko" && (
-                <span className="block whitespace-nowrap md:hidden">
-                  04 · 고객별
-                  <br />
-                  문의안내
+                <span className="inline-grid grid-cols-[auto_auto] gap-x-1 whitespace-nowrap md:hidden">
+                  <span>04 ·</span>
+                  <span>고객별</span>
+                  <span className="col-start-2 row-start-2">문의안내</span>
                 </span>
               )}
               <span className={language === "ko" ? "hidden md:inline" : undefined}>
